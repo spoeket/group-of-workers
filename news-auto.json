@@ -1,6 +1,25 @@
 {
   "posts": [
     {
+      "date": "12/03/2026",
+      "lines": [
+        "<span class=\"paladin\">Mador Din</span> has reached level 59. productivity is UP",
+        "DING!!! <span class=\"mage\">Spider Magus</span> is now level 46. well done",
+        "grats <span class=\"paladin\">Business Manadin</span> on ding 44!!!",
+        "<span class=\"shaman\">Action Hellstorm</span> dinged 43!!! grats!!",
+        "<span class=\"shaman\">Vasily Blytnikov</span> dinged 41!!! grats!!",
+        "grats <span class=\"paladin\">Inthelight Weareone</span> on ding 39!!!",
+        "grats <span class=\"warrior\">Briz Grakargath</span> on ding 35!!!",
+        "<span class=\"rogue\">Sonny Shank</span> dinged 33!!! grats!!",
+        "<span class=\"warrior\">Bainne Nathrakh</span> dinged 31!!! grats!!",
+        "<span class=\"shaman\">Storm Kossan</span> dinged 31!!! grats!!",
+        "<span class=\"warlock\">Jokar Forever</span> has reached level 27. productivity is UP",
+        "Please welcome <span class=\"warlock\">Gombo Trollson</span>, our new Warlock. HR has been notified.",
+        "WELCOME TO THE COMPANY <span class=\"paladin\">Sir Holyboi</span>!!! (Undead Paladin) Inboarding starts Monday. Ur buddy will find u.",
+        "Please welcome <span class=\"hunter\">Tini Display</span>, our new Hunter. HR has been notified."
+      ]
+    },
+    {
       "date": "11/17/2026",
       "lines": [
         "<span class=\"paladin\">Mador Din</span> has reached level 36. productivity is UP",

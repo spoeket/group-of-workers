@@ -1,59 +1,73 @@
 {
-  "fetched": "2026-12-01 23:54 UTC",
+  "fetched": "2026-12-03 05:04 UTC",
   "members": [
     {
       "name": "Business Manadin",
-      "level": "30",
+      "level": "44",
       "race": "Undead",
       "klass": "Paladin",
       "rank": "Guild Master"
     },
     {
       "name": "Mador Din",
-      "level": "36",
+      "level": "59",
       "race": "Undead",
       "klass": "Paladin",
       "rank": "Rank 1"
     },
     {
-      "name": "Sonny Shank",
-      "level": "32",
-      "race": "Undead",
-      "klass": "Rogue",
-      "rank": "Rank 1"
-    },
-    {
       "name": "Spider Magus",
-      "level": "29",
+      "level": "46",
       "race": "Troll",
       "klass": "Mage",
       "rank": "Rank 1"
     },
     {
       "name": "Briz Grakargath",
-      "level": "25",
+      "level": "35",
       "race": "Orc",
       "klass": "Warrior",
       "rank": "Rank 1"
     },
     {
+      "name": "Sonny Shank",
+      "level": "33",
+      "race": "Undead",
+      "klass": "Rogue",
+      "rank": "Rank 1"
+    },
+    {
       "name": "Inthelight Weareone",
-      "level": "29",
+      "level": "39",
       "race": "Undead",
       "klass": "Paladin",
       "rank": "Rank 2"
     },
     {
       "name": "Jokar Forever",
-      "level": "22",
+      "level": "27",
       "race": "Undead",
       "klass": "Warlock",
       "rank": "Rank 2"
     },
     {
       "name": "Vasily Blytnikov",
-      "level": "30",
+      "level": "41",
       "race": "Orc",
+      "klass": "Shaman",
+      "rank": "Rank 3"
+    },
+    {
+      "name": "Bainne Nathrakh",
+      "level": "31",
+      "race": "Tauren",
+      "klass": "Warrior",
+      "rank": "Rank 3"
+    },
+    {
+      "name": "Storm Kossan",
+      "level": "31",
+      "race": "Tauren",
       "klass": "Shaman",
       "rank": "Rank 3"
     },
@@ -65,20 +79,6 @@
       "rank": "Rank 3"
     },
     {
-      "name": "Bainne Nathrakh",
-      "level": "18",
-      "race": "Tauren",
-      "klass": "Warrior",
-      "rank": "Rank 3"
-    },
-    {
-      "name": "Storm Kossan",
-      "level": "18",
-      "race": "Tauren",
-      "klass": "Shaman",
-      "rank": "Rank 3"
-    },
-    {
       "name": "Ember Rot",
       "level": "15",
       "race": "Undead",
@@ -86,10 +86,31 @@
       "rank": "Rank 3"
     },
     {
+      "name": "Gombo Trollson",
+      "level": "20",
+      "race": "Troll",
+      "klass": "Warlock",
+      "rank": "Rank 5"
+    },
+    {
       "name": "Action Hellstorm",
-      "level": "30",
+      "level": "43",
       "race": "Orc",
       "klass": "Shaman",
+      "rank": "Rank 6"
+    },
+    {
+      "name": "Sir Holyboi",
+      "level": "12",
+      "race": "Undead",
+      "klass": "Paladin",
+      "rank": "Rank 6"
+    },
+    {
+      "name": "Tini Display",
+      "level": "6",
+      "race": "Orc",
+      "klass": "Hunter",
       "rank": "Rank 6"
     }
   ]
