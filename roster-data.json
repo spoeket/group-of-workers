@@ -1,30 +1,37 @@
 {
-  "fetched": "2026-12-05 14:24 UTC",
+  "fetched": "2026-12-17 11:41 UTC",
   "members": [
     {
       "name": "Business Manadin",
-      "level": "44",
+      "level": "48",
       "race": "Undead",
       "klass": "Paladin",
       "rank": "Guild Master"
     },
     {
       "name": "Mador Din",
-      "level": "59",
+      "level": "60",
       "race": "Undead",
       "klass": "Paladin",
       "rank": "Rank 1"
     },
     {
       "name": "Spider Magus",
-      "level": "46",
+      "level": "52",
       "race": "Troll",
       "klass": "Mage",
       "rank": "Rank 1"
     },
     {
+      "name": "Action Hellstorm",
+      "level": "45",
+      "race": "Orc",
+      "klass": "Shaman",
+      "rank": "Rank 1"
+    },
+    {
       "name": "Briz Grakargath",
-      "level": "35",
+      "level": "39",
       "race": "Orc",
       "klass": "Warrior",
       "rank": "Rank 1"
@@ -37,36 +44,43 @@
       "rank": "Rank 1"
     },
     {
+      "name": "Gombo Trollson",
+      "level": "25",
+      "race": "Troll",
+      "klass": "Warlock",
+      "rank": "Rank 1"
+    },
+    {
       "name": "Inthelight Weareone",
-      "level": "39",
+      "level": "40",
       "race": "Undead",
       "klass": "Paladin",
       "rank": "Rank 2"
     },
     {
       "name": "Jokar Forever",
-      "level": "27",
+      "level": "37",
       "race": "Undead",
       "klass": "Warlock",
       "rank": "Rank 2"
     },
     {
       "name": "Vasily Blytnikov",
-      "level": "41",
+      "level": "53",
       "race": "Orc",
       "klass": "Shaman",
       "rank": "Rank 3"
     },
     {
       "name": "Bainne Nathrakh",
-      "level": "31",
+      "level": "37",
       "race": "Tauren",
       "klass": "Warrior",
       "rank": "Rank 3"
     },
     {
       "name": "Storm Kossan",
-      "level": "31",
+      "level": "36",
       "race": "Tauren",
       "klass": "Shaman",
       "rank": "Rank 3"
@@ -84,20 +98,6 @@
       "race": "Undead",
       "klass": "Warlock",
       "rank": "Rank 3"
-    },
-    {
-      "name": "Gombo Trollson",
-      "level": "20",
-      "race": "Troll",
-      "klass": "Warlock",
-      "rank": "Rank 5"
-    },
-    {
-      "name": "Action Hellstorm",
-      "level": "43",
-      "race": "Orc",
-      "klass": "Shaman",
-      "rank": "Rank 6"
     },
     {
       "name": "Sir Holyboi",
