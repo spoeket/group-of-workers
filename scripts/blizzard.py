@@ -19,6 +19,7 @@ import os
 import ssl
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 REGION = os.environ.get("BLIZZARD_REGION", "eu")
 GUILD_SLUG = os.environ.get("BLIZZARD_GUILD_SLUG", "group-of-workers")
@@ -58,6 +59,7 @@ class Client:
         self.client_id = client_id
         self.secret = secret
         self.token = None
+        self.items = ItemLevels()
 
     @classmethod
     def from_env(cls) -> "Client | None":
@@ -81,8 +83,8 @@ class Client:
             self.token = json.loads(response.read())["access_token"]
         return self.token
 
-    def get(self, path: str) -> dict:
-        query = urllib.parse.urlencode({"namespace": NAMESPACE, "locale": "en_US"})
+    def get(self, path: str, namespace: str = NAMESPACE) -> dict:
+        query = urllib.parse.urlencode({"namespace": namespace, "locale": "en_US"})
         request = urllib.request.Request(
             "%s%s?%s" % (API, path, query),
             headers={"Authorization": "Bearer " + self._token(), "User-Agent": USER_AGENT},
@@ -106,6 +108,63 @@ def _id(value) -> int | None:
     if isinstance(value, dict):
         return value.get("id")
     return value
+
+
+# ------------------------------------------------------------- item levels
+
+# The Forever equipment endpoint often leaves out item levels, so we ask the
+# item endpoint and remember the answer: an item's level never changes.
+STATIC_NAMESPACES = ["static-forever-%s" % REGION, "static-classic1x-%s" % REGION,
+                     "static-classic-%s" % REGION]
+
+
+class ItemLevels:
+    def __init__(self):
+        self.levels: dict[str, int] = {}
+        self.namespace: str | None = None
+        self.errors: list[str] = []
+        self.by_name: dict[str, int] = {}
+
+    def load(self, path: Path, known: dict) -> None:
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            self.levels = {str(k): v for k, v in data.get("levels", {}).items()}
+            self.namespace = data.get("namespace")
+        # Last resort: levels we already saw for the same item name.
+        for record in known.values():
+            for item in record.get("items", []):
+                if len(item) > 3 and item[3]:
+                    self.by_name.setdefault(item[1], item[3])
+
+    def save(self, path: Path) -> None:
+        path.write_text(json.dumps({
+            "_comment": "Item id -> item level, cached from Blizzard's item endpoint. Safe to delete.",
+            "namespace": self.namespace,
+            "errors": self.errors[-5:],
+            "levels": dict(sorted(self.levels.items(), key=lambda kv: int(kv[0]))),
+        }, indent=1) + "\n", encoding="utf-8")
+
+    def lookup(self, client: "Client", item_id, name: str) -> int:
+        if item_id is None:
+            return self.by_name.get(name, 0)
+        key = str(item_id)
+        if key in self.levels:
+            return self.levels[key]
+        if len(self.errors) >= 30 and not self.namespace:
+            return self.by_name.get(name, 0)  # the item endpoint isn't working; stop asking
+        spaces = [self.namespace] if self.namespace else STATIC_NAMESPACES
+        for namespace in spaces:
+            try:
+                data = client.get("/data/wow/item/%s" % key, namespace)
+            except Exception as error:
+                self.errors.append("%s %s: %s" % (namespace, key, error))
+                continue
+            level = data.get("level") or 0
+            if level:
+                self.namespace = namespace
+                self.levels[key] = level
+                return level
+        return self.by_name.get(name, 0)
 
 
 # ------------------------------------------------------------------ roster
@@ -157,11 +216,15 @@ def character(client: Client, display: str, now_ms: int) -> dict | None:
         slot = SLOTS.get((item.get("slot") or {}).get("type", ""))
         if not slot:
             continue
+        name = item.get("name") or (item.get("item") or {}).get("name") or "?"
+        level = (item.get("level") or {}).get("value", 0)
+        if not level and slot not in ("Shirt", "Tabard"):
+            level = client.items.lookup(client, (item.get("item") or {}).get("id"), name)
         items.append([
             slot,
-            item.get("name") or (item.get("item") or {}).get("name") or "?",
+            name,
             (item.get("quality") or {}).get("type", "COMMON"),
-            (item.get("level") or {}).get("value", 0),
+            level,
         ])
 
     try:

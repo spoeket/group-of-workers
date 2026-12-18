@@ -40,6 +40,7 @@ NOTES = ROOT / "roster-notes.json"
 SNAPSHOT = ROOT / "roster-data.json"
 NEWS = ROOT / "news-auto.json"
 REVIEWS = ROOT / "reviews-data.json"
+ITEM_LEVELS = ROOT / "item-levels.json"
 
 KEEP_POSTS = 10
 
@@ -349,7 +350,12 @@ def main() -> int:
     # so its level wins when it is higher (levels never go down).
     records = None
     try:
-        records = reviews.refresh(members, reviews.load(REVIEWS), fetch, live)
+        stored = reviews.load(REVIEWS)
+        if live is not None:
+            live.items.load(ITEM_LEVELS, stored)
+        records = reviews.refresh(members, stored, fetch, live)
+        if live is not None:
+            live.items.save(ITEM_LEVELS)
         for member in members:
             seen = (records.get(member["name"]) or {}).get("level")
             if seen and int(seen) > as_int(member["level"]):
