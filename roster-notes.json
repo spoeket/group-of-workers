@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-written bits the roster script must never overwrite. Edit this file, not the table in index.html. Names must match the armory exactly.",
+  "_comment": "Hand-written bits the roster script must never overwrite. Edit this file, not the table in index.html. Names must match the game exactly (first name and surname).",
 
   "notes": {
     "Business Manadin": "Made this website!!! Undead Paladin (dont ask)",

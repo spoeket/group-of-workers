@@ -1,14 +1,10 @@
-"""Christmas performance reviews: one card per worker, built from the armory.
+"""Christmas performance reviews: one card per worker, from Blizzard's API.
 
-Every character page on the armory carries its data as JSON in a
-<script id="char-data"> tag: gearscore, average item level, every equipped
-item, talents. We read that, keep a compact copy in reviews-data.json, and
-render the cards between the <!--REVIEWS--> markers in index.html.
-
-The armory only refreshes a character when a person looks them up on the site,
-so a card can be weeks old. The card says when it was last checked and tells
-the worker to look themselves up. A failed fetch keeps yesterday's copy, and
-nothing here can stop the roster update.
+blizzard.character() gives each worker's level, equipped items (with item
+levels), talents and statistics. We keep a compact copy in reviews-data.json
+and render the cards between the <!--REVIEWS--> markers in index.html.
+Blizzard updates a character when they log out. A failed fetch keeps the
+last copy, and nothing here can stop the roster update.
 """
 
 from __future__ import annotations
@@ -18,17 +14,11 @@ import html
 import json
 import re
 import time
-import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Callable
 
-CHAR_URL = "https://armorywowforever.com/c/forever/eu/pvp/{slug}"
-CHAR_DATA = re.compile(
-    r'<script type="application/json" id="char-data">(.*?)</script>', re.S
-)
 STALE_DAYS = 14
-PAUSE_SECONDS = 1.0  # be polite: one page a second
+PAUSE_SECONDS = 0.2  # be polite to the API
 
 QUALITY = {
     "POOR": "poor",
@@ -105,38 +95,11 @@ NO_SHIRT = "VIOLATION (no shirt)"
 
 # ------------------------------------------------------------------- fetch
 
-def slug(name: str) -> str:
-    return urllib.parse.quote(name.replace(" ", "-"))
+def refresh(members: list[dict], stored: dict, live) -> dict:
+    """Fetch every member from Blizzard (`live` is a blizzard.Client).
+    Keeps the old record for anyone the API has nothing for today."""
+    import blizzard
 
-
-def parse_character(document: str) -> dict | None:
-    """The compact record we keep, or None when the page has no data yet."""
-    match = CHAR_DATA.search(document)
-    if not match:
-        return None
-    data = json.loads(match.group(1))
-    if not data.get("items") and not data.get("gearscore"):
-        return None
-    groups = data.get("talents") or []
-    active = next((g for g in groups if g.get("active")), groups[0] if groups else None)
-    return {
-        "level": data.get("level"),
-        "fetchedAt": data.get("fetchedAt"),
-        "lastLogin": data.get("lastLogin"),
-        "gearscore": data.get("gearscore"),
-        "ilvl": data.get("averageIlvl"),
-        "ninja": bool(data.get("ninjaLooter")),
-        "spec": [[t.get("name", ""), t.get("points", 0)] for t in (active or {}).get("trees", [])],
-        "items": [
-            [i.get("slotName", ""), i.get("name", ""), i.get("quality", ""), i.get("ilvl", 0)]
-            for i in data.get("items", [])
-        ],
-    }
-
-
-def refresh(members: list[dict], stored: dict, fetch: Callable[[str], str], live=None) -> dict:
-    """Fetch every member: Blizzard's API first when `live` is a blizzard.Client,
-    then the armory page. Keeps the old record for any that fail both."""
     fresh = {}
     now_ms = int(time.time() * 1000)
     for index, member in enumerate(members):
@@ -144,17 +107,10 @@ def refresh(members: list[dict], stored: dict, fetch: Callable[[str], str], live
         if index:
             time.sleep(PAUSE_SECONDS)
         record = None
-        if live is not None:
-            try:
-                import blizzard
-                record = blizzard.character(live, name, now_ms)
-            except Exception as error:
-                print("blizzard review failed for %s: %s" % (name, error))
-        if record is None:
-            try:
-                record = parse_character(fetch(CHAR_URL.format(slug=slug(name))))
-            except Exception as error:  # one bad page must not sink the rest
-                print("armory review failed for %s: %s" % (name, error))
+        try:
+            record = blizzard.character(live, name, now_ms)
+        except Exception as error:  # one bad character must not sink the rest
+            print("blizzard review failed for %s: %s" % (name, error))
         if record is None:
             record = stored.get(name)
         if record is not None:
@@ -327,7 +283,6 @@ def timesheet(stats: dict, seed: str = "") -> list[str]:
 
 def card(member: dict, record: dict | None, slug_class: str, now: float, awards: list[str]) -> str:
     name = html.escape(member["name"])
-    armory = html.escape(CHAR_URL.format(slug=slug(member["name"])))
     level = max(int(member["level"] or 0), int((record or {}).get("level") or 0))
     award = "".join(' <span class="new">%s</span>' % title for title in awards)
     head = '<p class="rv-name"><span class="cname %s">%s</span> &middot; lvl %d %s%s</p>' % (
@@ -343,8 +298,8 @@ def card(member: dict, record: dict | None, slug_class: str, now: float, awards:
             '        <div class="review pending">\n'
             "          %s\n"
             '          <p><b>Review pending.</b> HR cannot find ur file!!! '
-            '<a href="%s">Look urself up on the armory</a> and the robot will review u tomorrow.</p>\n'
-            "        </div>" % (head, armory)
+            "Blizzard only has a file on workers who are level 10+ and have logged out at least once.</p>\n"
+            "        </div>" % head
         )
 
     stars, verdict = rating(record)
@@ -377,9 +332,7 @@ def card(member: dict, record: dict | None, slug_class: str, now: float, awards:
     age_days = (now * 1000 - checked) / 86_400_000 if checked else 999
     footer = "Checked %s at level %s." % (day(checked), html.escape(str(record.get("level"))))
     if age_days > STALE_DAYS:
-        footer += ' Old review!!! <a href="%s">Look urself up on the armory</a> to get re-reviewed.' % armory
-    else:
-        footer += ' <a href="%s">Armory</a>' % armory
+        footer += " Old review!!! Log in and out so Blizzard updates ur file."
 
     body = "\n".join("            <li>%s</li>" % line for line in lines)
     return (

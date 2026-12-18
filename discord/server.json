@@ -46,7 +46,7 @@
         { "name": "water-cooler", "type": "text",
           "topic": "Guild chat. Everything goes here: memes, alts, dings, screenshots of your own death, opinions about loot." },
         { "name": "all-hands", "type": "text", "readonly": true,
-          "topic": "Announcements. GM posts, and the guild homepage's news when the armory changes." }
+          "topic": "Announcements. GM posts, and the guild homepage's news when the roster changes." }
       ]
     },
     {

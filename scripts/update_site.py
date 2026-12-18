@@ -1,26 +1,24 @@
 #!/usr/bin/env python3
-"""Rebuild the roster from the guild armory, and write news posts about what changed.
+"""Rebuild the roster from Blizzard's Battle.net API, and write news posts about what changed.
 
 Only the regions between the <!--ROSTER_*--> and <!--AUTO_NEWS--> markers in
-index.html are touched, so every hand-written joke on the page survives.
+index.html (and the other marked regions) are touched, so every hand-written
+joke on the page survives.
 
-Each run compares the armory against the last snapshot (roster-data.json) and,
-if anything happened, adds ONE post in the Guild Master's voice covering dings,
-new members, leavers and promotions. One post per run, never a flood.
+Each run compares the guild roster against the last snapshot (roster-data.json)
+and, if anything happened, adds ONE post in the Guild Master's voice covering
+dings, new members, leavers and promotions. One post per run, never a flood.
 
-Refuses to write anything if the fetch fails or no members parse, so a bad day
-at the armory can neither blank the roster nor invent news.
+Refuses to write anything if the API secrets are missing, the roster can't be
+fetched, or the names don't match, so a bad day at Blizzard can neither blank
+the roster nor invent news.
 """
 
 import hashlib
 import html
 import json
-import os
 import re
-import ssl
 import sys
-import urllib.error
-import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -30,11 +28,6 @@ import newsletter
 import report
 import reviews
 
-ARMORY_URL = os.environ.get(
-    "ARMORY_URL",
-    "https://armorywowforever.com/g/forever/eu/pvp/group-of-workers",
-)
-USER_AGENT = "group-of-workers-roster/1.0 (static site roster sync)"
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "index.html"
@@ -59,53 +52,6 @@ CLASS_SLUG = {
     "druid": "druid",
     "paladin": "paladin",
 }
-
-MEMBER_BLOCK = re.compile(r'<a\s+class="member".*?</a>', re.S)
-TAGS = re.compile(r"<[^>]+>")
-
-
-# --------------------------------------------------------------- fetch/parse
-
-def ssl_context() -> ssl.SSLContext:
-    """Verified context. Falls back to certifi where the platform has no bundle."""
-    try:
-        import certifi
-    except ImportError:
-        return ssl.create_default_context()
-    return ssl.create_default_context(cafile=certifi.where())
-
-
-def fetch(url: str) -> str:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=30, context=ssl_context()) as response:
-        charset = response.headers.get_content_charset() or "utf-8"
-        return response.read().decode(charset, "replace")
-
-
-def cell(block: str, name: str) -> str:
-    match = re.search(r'<span class="c-%s"[^>]*>(.*?)</span>' % name, block, re.S)
-    if not match:
-        return ""
-    return html.unescape(TAGS.sub("", match.group(1))).strip()
-
-
-def parse_members(document: str) -> list[dict]:
-    members = []
-    for block in MEMBER_BLOCK.findall(document):
-        name = cell(block, "name")
-        if not name:
-            continue
-        members.append(
-            {
-                "name": name,
-                "level": cell(block, "level"),
-                "race": cell(block, "race"),
-                "klass": cell(block, "class"),
-                "rank": cell(block, "rank"),
-            }
-        )
-    return members
-
 
 # ---------------------------------------------------------------- page bits
 
@@ -310,40 +256,32 @@ def replace_region(page: str, marker: str, body: str, block: bool) -> str:
 
 
 def main() -> int:
-    # Blizzard's API is live; the armory site can lag by weeks. Use the API
-    # when its secrets are set, and fall back to the armory if it fails.
     live = blizzard.Client.from_env()
-    members = None
+    if live is None:
+        print("BLIZZARD_CLIENT_ID / BLIZZARD_CLIENT_SECRET not set - nothing to do", file=sys.stderr)
+        return 1
+
     previous = []
     if SNAPSHOT.exists():
         previous = json.loads(SNAPSHOT.read_text(encoding="utf-8")).get("members", [])
-    if live is not None:
-        try:
-            members = blizzard.roster(live)
-            known = {m["name"] for m in previous}
-            same = len(known & {m["name"] for m in members or []})
-            if known and same < len(known) // 2:
-                # Names spelled differently would read as everyone quitting
-                # and rejoining. Don't flood the news; use the armory.
-                print("Battle.net names don't match the roster (%d of %d), using the armory"
-                      % (same, len(known)), file=sys.stderr)
-                members = None
-            else:
-                print("roster from Battle.net API (%d members)" % len(members or []))
-        except Exception as error:
-            print("Battle.net roster failed, using the armory: %s" % error, file=sys.stderr)
-            members = None
 
-    if not members:
-        try:
-            document = fetch(ARMORY_URL)
-        except (urllib.error.URLError, TimeoutError) as error:
-            print("armory fetch failed: %s" % error, file=sys.stderr)
-            return 1
-        members = parse_members(document)
-    if not members:
-        print("no members parsed - markup probably changed", file=sys.stderr)
+    try:
+        members = blizzard.roster(live)
+    except Exception as error:
+        print("Battle.net roster failed: %s" % error, file=sys.stderr)
         return 1
+    if not members:
+        print("Battle.net returned no members", file=sys.stderr)
+        return 1
+    known = {m["name"] for m in previous}
+    same = len(known & {m["name"] for m in members})
+    if known and same < len(known) // 2:
+        # Names spelled differently would read as everyone quitting and
+        # rejoining. Refuse rather than flood the news.
+        print("Battle.net names don't match the roster (%d of %d) - not updating"
+              % (same, len(known)), file=sys.stderr)
+        return 1
+    print("roster from Battle.net API (%d members)" % len(members))
 
     config = json.loads(NOTES.read_text(encoding="utf-8"))
     page = PAGE.read_text(encoding="utf-8")
@@ -356,13 +294,11 @@ def main() -> int:
     stored = {}
     try:
         stored = reviews.load(REVIEWS)
-        if live is not None:
-            live.items.load(ITEM_LEVELS, stored)
-        records = reviews.refresh(members, stored, fetch, live)
-        if live is not None:
-            live.items.save(ITEM_LEVELS)
-            # Every statistic Blizzard offers, so new fun lines are easy to add.
-            STATS_SEEN.write_text(json.dumps(sorted(live.stat_names), indent=1) + "\n", encoding="utf-8")
+        live.items.load(ITEM_LEVELS, stored)
+        records = reviews.refresh(members, stored, live)
+        live.items.save(ITEM_LEVELS)
+        # Every statistic Blizzard offers, so new fun lines are easy to add.
+        STATS_SEEN.write_text(json.dumps(sorted(live.stat_names), indent=1) + "\n", encoding="utf-8")
         for member in members:
             seen = (records.get(member["name"]) or {}).get("level")
             if seen and int(seen) > as_int(member["level"]):
@@ -416,11 +352,10 @@ def main() -> int:
     # copy when the API is unset or fails; never stops the roster update.
     try:
         news = newsletter.load(GUILD_NEWS)
-        if live is not None:
-            try:
-                news.update(blizzard.guild_news(live))
-            except Exception as error:
-                print("guild activity failed: %s" % error, file=sys.stderr)
+        try:
+            news.update(blizzard.guild_news(live))
+        except Exception as error:
+            print("guild activity failed: %s" % error, file=sys.stderr)
         if records is not None:
             fresh = newsletter.diary(stored, records, int(datetime.now(timezone.utc).timestamp() * 1000))
             news["diary"] = (fresh + (news.get("diary") or []))[: newsletter.KEEP_DIARY]

@@ -1,14 +1,14 @@
 """Live WoW Forever data from Blizzard's Battle.net API.
 
-Fresher than the armory site, which only refreshes a character when a person
-looks them up. Needs a free API client from https://develop.battle.net, stored
-as the repository secrets BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET.
+The site's only data source. Needs a free API client from
+https://develop.battle.net, stored as the repository secrets
+BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET.
 
 The Forever API is not officially documented yet. Characters have a surname
 instead of a realm, their slug is "first-last" in lowercase, and everything
 lives in the profile-forever-{region} namespace. Every reader here is defensive
-and returns None when a shape is not what we expect, so callers can fall back
-to the armory.
+and returns None when a shape is not what we expect, so callers can keep the
+last good data.
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ CLASSES = {1: "Warrior", 2: "Paladin", 3: "Hunter", 4: "Rogue", 5: "Priest",
 RACES = {1: "Human", 2: "Orc", 3: "Dwarf", 4: "Night Elf", 5: "Undead",
          6: "Tauren", 7: "Gnome", 8: "Troll"}
 
-# Blizzard slot types -> the slot names the armory (and our cards) use.
+# Blizzard slot types -> the slot names our cards use.
 SLOTS = {
     "HEAD": "Head", "NECK": "Neck", "SHOULDER": "Shoulders", "SHIRT": "Shirt",
     "CHEST": "Chest", "WAIST": "Waist", "LEGS": "Legs", "FEET": "Feet",
@@ -95,7 +95,7 @@ class Client:
 
 
 def display_name(character: dict) -> str:
-    """'Mador Din', like the armory shows it."""
+    """'Mador Din': first name and surname, as in game."""
     name = (character.get("name") or "").strip()
     surname = (character.get("surname") or "").strip()
     return ("%s %s" % (name, surname)).strip()
@@ -178,7 +178,7 @@ class ItemLevels:
 # ------------------------------------------------------------------ roster
 
 def roster(client: Client) -> list[dict] | None:
-    """Members in the same shape as the armory parser gives, or None."""
+    """Members as dicts (name, level, race, klass, rank), or None."""
     data = client.get("/data/wow/guild/%s/roster" % GUILD_SLUG)
     members = []
     for entry in data.get("members", []):

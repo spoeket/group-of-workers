@@ -6,39 +6,39 @@ Live at **https://spoeket.github.io/group-of-workers/**
 
 ## How the site keeps itself current
 
-`.github/workflows/roster.yml` runs once a day, fetches the guild's armory page
-and rewrites only the regions of `index.html` marked with `<!--ROSTER_*-->` and
-`<!--AUTO_NEWS-->` comments. Everything else on the page is left alone.
+`.github/workflows/roster.yml` runs once a day, reads the guild from
+Blizzard's Battle.net API (`scripts/blizzard.py`) and rewrites only the marked
+regions of `index.html` (`<!--ROSTER_*-->`, `<!--AUTO_NEWS-->`, `<!--REVIEWS-->`,
+`<!--REPORT-->`, `<!--GUILD_NEWS-->`, `<!--TICKER-->`). Everything else on the
+page is left alone.
+
+It needs a free API client from https://develop.battle.net, stored as the
+repository secrets `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET`. Blizzard
+updates a character when they log out (from level 10).
 
 **The roster** — table, member count, and the Paladins/Priests lines in the
-sidebar — is rebuilt from the armory every run.
+sidebar — is rebuilt every run. A character's own level wins over a lagging
+guild roster level.
 
-**The news** — each run compares the armory against the last snapshot and, if
+**The news** — each run compares the roster against the last snapshot and, if
 anything happened, adds one post in the Guild Master's voice covering dings,
 new members, promotions and leavers. One post per run, so a busy week can't
 flood the page. The last 10 posts are kept, in `news-auto.json`.
 
-**The Christmas performance reviews** — one card per worker with gearscore,
-item level, spec, a star rating (item level vs level), best item, shirt,
-Santa's wishlist (an empty slot, or the worst item) and a manager's comment.
-Built from the JSON each armory character page carries, kept in
-`reviews-data.json`, and written between the `<!--REVIEWS-->` markers. The
-armory only refreshes a character when someone looks them up on the site, so
-each card shows when its gear was checked and tells old ones to look
-themselves up. A failed character fetch keeps the old card, and the reviews can
-never stop the roster update. Wording lives in `scripts/reviews.py`.
+**The Christmas performance reviews** — one card per worker: spec, a star
+rating, a timesheet of fun statistics, best item, shirt, Santa's wishlist and
+a manager's comment, plus guild-wide awards. Kept in `reviews-data.json`;
+wording lives in `scripts/reviews.py`. Item levels Blizzard leaves out are
+looked up once and cached in `item-levels.json`.
 
-**Battle.net API (optional, recommended).** The armory site only refreshes a
-character when a person looks them up, so it can be weeks behind. With a free
-client from https://develop.battle.net stored as the repository secrets
-`BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET`, the job reads the roster and
-each character straight from Blizzard (`scripts/blizzard.py`) and only falls
-back to the armory when that fails. If Blizzard's names stop matching the
-roster it also falls back, rather than posting that everyone quit and rejoined.
+**The Company Report, ticker and newsletter** — `scripts/report.py` and
+`scripts/newsletter.py` build the trophy room, accident report, skills matrix,
+perks, the marquee's company totals, and a daily diary of what changed in
+everyone's statistics. `stats-seen.json` lists every statistic Blizzard offers.
 
-It refuses to write anything if the armory can't be reached or if no members
-can be parsed, so a bad day at the armory can neither blank the roster nor
-invent news.
+It refuses to write anything if the secrets are missing, the roster can't be
+fetched, or Blizzard's names stop matching the roster (rather than posting
+that everyone quit and rejoined). A failed character keeps yesterday's card.
 
 Run it by hand from the Actions tab ("Update site" -> "Run workflow"), or
 locally:
@@ -63,7 +63,7 @@ posts each news item to Discord. Without the secret it skips that step silently.
 | The joke note after each member's name | `roster-notes.json` |
 | Rank names (Middle Mgmt, Worker, Intern) | `roster-notes.json` |
 | How dings, welcomes and goodbyes are phrased | the word pools in `scripts/update_site.py` |
-| Levels, classes, who's in the guild | nothing — the armory decides |
+| Levels, classes, who's in the guild | nothing — Blizzard decides |
 
 New members get the `default_note` from `roster-notes.json` until you write
 them one. The script prints the names it has no note for.
