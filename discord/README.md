@@ -80,7 +80,7 @@ that stays empty and makes the server look dead, so everything that doesn't have
 an obvious job lives in `#water-cooler` until there's genuinely too much of it to
 fit. *Then* split it out — that's the signal to add a channel, not a hunch.
 
-Ranks mirror the armory so Discord and the homepage agree: Guild Master, Rank 1
+Ranks mirror the in-game guild so Discord and the homepage agree: Guild Master, Rank 1
 (Middle Mgmt), Rank 2 (Senior Worker), Rank 3 (Worker), Rank 4 (does not exist,
 assign to nobody), Rank 5 (Intern). Plus Tank/Healer/DPS, which are pingable and
 earn their keep every Monday, one role per class because coloured names in the

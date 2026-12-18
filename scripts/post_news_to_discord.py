@@ -8,7 +8,7 @@ Does nothing at all when DISCORD_WEBHOOK_URL is unset, so the daily job keeps
 working exactly as before until someone adds the secret.
 
 It remembers the last post it sent in discord/last-posted.json, so re-running
-the job on a day with no armory changes does not repost yesterday's news.
+the job on a day with no roster changes does not repost yesterday's news.
 """
 
 from __future__ import annotations

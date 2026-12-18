@@ -1,14 +1,14 @@
 """Live WoW Forever data from Blizzard's Battle.net API.
 
-Fresher than the armory site, which only refreshes a character when a person
-looks them up. Needs a free API client from https://develop.battle.net, stored
-as the repository secrets BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET.
+The site's only data source. Needs a free API client from
+https://develop.battle.net, stored as the repository secrets
+BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET.
 
 The Forever API is not officially documented yet. Characters have a surname
 instead of a realm, their slug is "first-last" in lowercase, and everything
 lives in the profile-forever-{region} namespace. Every reader here is defensive
-and returns None when a shape is not what we expect, so callers can fall back
-to the armory.
+and returns None when a shape is not what we expect, so callers can keep the
+last good data.
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ CLASSES = {1: "Warrior", 2: "Paladin", 3: "Hunter", 4: "Rogue", 5: "Priest",
 RACES = {1: "Human", 2: "Orc", 3: "Dwarf", 4: "Night Elf", 5: "Undead",
          6: "Tauren", 7: "Gnome", 8: "Troll"}
 
-# Blizzard slot types -> the slot names the armory (and our cards) use.
+# Blizzard slot types -> the slot names our cards use.
 SLOTS = {
     "HEAD": "Head", "NECK": "Neck", "SHOULDER": "Shoulders", "SHIRT": "Shirt",
     "CHEST": "Chest", "WAIST": "Waist", "LEGS": "Legs", "FEET": "Feet",
@@ -95,7 +95,7 @@ class Client:
 
 
 def display_name(character: dict) -> str:
-    """'Mador Din', like the armory shows it."""
+    """'Mador Din': first name and surname, as in game."""
     name = (character.get("name") or "").strip()
     surname = (character.get("surname") or "").strip()
     return ("%s %s" % (name, surname)).strip()
@@ -125,12 +125,14 @@ class ItemLevels:
         self.namespace: str | None = None
         self.errors: list[str] = []
         self.by_name: dict[str, int] = {}
+        self.missing: set[str] = set()
 
     def load(self, path: Path, known: dict) -> None:
         if path.exists():
             data = json.loads(path.read_text(encoding="utf-8"))
             self.levels = {str(k): v for k, v in data.get("levels", {}).items()}
             self.namespace = data.get("namespace")
+            self.missing = set(data.get("missing", []))
         # Last resort: levels we already saw for the same item name.
         for record in known.values():
             for item in record.get("items", []):
@@ -142,6 +144,7 @@ class ItemLevels:
             "_comment": "Item id -> item level, cached from Blizzard's item endpoint. Safe to delete.",
             "namespace": self.namespace,
             "errors": self.errors[-5:],
+            "missing": sorted(self.missing, key=int),
             "levels": dict(sorted(self.levels.items(), key=lambda kv: int(kv[0]))),
         }, indent=1) + "\n", encoding="utf-8")
 
@@ -151,9 +154,12 @@ class ItemLevels:
         key = str(item_id)
         if key in self.levels:
             return self.levels[key]
-        if len(self.errors) >= 30 and not self.namespace:
-            return self.by_name.get(name, 0)  # the item endpoint isn't working; stop asking
-        spaces = [self.namespace] if self.namespace else STATIC_NAMESPACES
+        if key in self.missing or (len(self.errors) >= 30 and not self.namespace):
+            return self.by_name.get(name, 0)  # known miss, or the endpoint isn't working
+        # The namespace that worked last time first, then the others: newer
+        # Forever-only items are not in the classic namespace.
+        spaces = ([self.namespace] if self.namespace else []) + [
+            n for n in STATIC_NAMESPACES if n != self.namespace]
         for namespace in spaces:
             try:
                 data = client.get("/data/wow/item/%s" % key, namespace)
@@ -162,16 +168,17 @@ class ItemLevels:
                 continue
             level = data.get("level") or 0
             if level:
-                self.namespace = namespace
+                self.namespace = self.namespace or namespace
                 self.levels[key] = level
                 return level
+        self.missing.add(key)
         return self.by_name.get(name, 0)
 
 
 # ------------------------------------------------------------------ roster
 
 def roster(client: Client) -> list[dict] | None:
-    """Members in the same shape as the armory parser gives, or None."""
+    """Members as dicts (name, level, race, klass, rank), or None."""
     data = client.get("/data/wow/guild/%s/roster" % GUILD_SLUG)
     members = []
     for entry in data.get("members", []):
@@ -204,6 +211,7 @@ STAT_PATTERNS = [
     ("gold", ["total gold acquired"]),
     ("kills", ["creatures killed"]),
     ("kills", ["total kills"]),
+    ("hearth", ["times hearthed"]),
     ("hearth", ["hearthstone"]),
     ("flights", ["flight paths taken"]),
     ("drinks", ["beverages consumed"]),
@@ -215,7 +223,19 @@ STAT_PATTERNS = [
     ("dungeons", ["dungeons entered"]),
     ("bandages", ["bandages used"]),
     ("potions", ["health potions consumed"]),
-    ("rezzed", ["resurrected"]),
+    ("rezzed", ["resurrected by priests"]),
+    ("lols", ["times lol'd"]),
+    ("waves", ["total waves"]),
+    ("cheers", ["total cheers"]),
+    ("summons", ["summons accepted"]),
+    ("drowned", ["deaths from drowning"]),
+    ("duels_lost", ["duels lost"]),
+    ("duels_won", ["duels won"]),
+    ("abandoned", ["quests abandoned"]),
+    ("camped", ["times camped"]),
+    ("critters", ["critters killed"]),
+    ("pets", ["vanity pets owned"]),
+    ("mounts", ["mounts owned"]),
 ]
 
 
@@ -229,7 +249,7 @@ def _walk_statistics(node, out: dict) -> None:
             _walk_statistics(child, out)
 
 
-def fun_stats(client: "Client", base: str, seen: set) -> dict:
+def fun_stats(client: "Client", base: str, seen: set, raw_out: dict | None = None) -> dict:
     """A few workplace-friendly numbers, from whatever Blizzard has."""
     stats = {}
     try:
@@ -244,6 +264,8 @@ def fun_stats(client: "Client", base: str, seen: set) -> dict:
     except Exception as error:
         print("no statistics for %s: %s" % (base, error))
     seen.update(raw)
+    if raw_out is not None:
+        raw_out.update({name: int(q) for name, q in raw.items() if q})
     for name, quantity in raw.items():
         lower = name.lower()
         for key, words in STAT_PATTERNS:
@@ -294,11 +316,15 @@ def character(client: Client, display: str, now_ms: int) -> dict | None:
     except Exception:
         spec = []
 
+    # Average over the gear slots, empty ones as 0. Items whose level we
+    # couldn't find are left out rather than counted as 0.
     worn = [i[3] for i in items if i[0] not in ("Shirt", "Tabard", "Ammo")]
+    unknown = sum(1 for level in worn if not level)
     ilvl = profile.get("equipped_item_level") or profile.get("average_item_level")
     if not ilvl:
-        ilvl = round(sum(worn) / GEAR_SLOTS) if worn else 0
+        ilvl = round(sum(worn) / max(1, GEAR_SLOTS - unknown)) if worn else 0
 
+    raw: dict = {}  # every non-zero statistic, by Blizzard's name, for report.py
     return {
         "level": profile.get("level"),
         "fetchedAt": now_ms,
@@ -308,7 +334,8 @@ def character(client: Client, display: str, now_ms: int) -> dict | None:
         "ninja": False,
         "spec": spec,
         "items": items,
-        "stats": fun_stats(client, base, client.stat_names),
+        "stats": fun_stats(client, base, client.stat_names, raw),
+        "raw": raw,
         "source": "blizzard",
     }
 
