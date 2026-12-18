@@ -197,7 +197,17 @@ a.btn98:visited{color:var(--win-ink)}
 .work{color:var(--gold);font-weight:700}
 .open{color:var(--lime);font-weight:700}
 .closed{color:var(--alarm);font-weight:700}
-.epic{color:var(--q-epic)}.rare{color:var(--q-rare)}.unc{color:var(--q-unc)}
+.epic{color:var(--q-epic)}.rare{color:var(--q-rare)}.unc{color:var(--q-unc)}.common{color:var(--star)}.poor{color:#9d9d9d}.legendary{color:#ff8000}
+
+/* christmas performance reviews */
+.reviews{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.review{border:2px ridge var(--bevel);background:var(--panel-2);padding:8px 10px;font-family:var(--f-table);font-size:12px;display:flex;flex-direction:column;gap:4px}
+.review.star{border-color:var(--gold);box-shadow:0 0 10px var(--gold)}
+.review.pending{border-style:dashed}
+.review ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:2px}
+.review li::marker{color:#2e8b2e}
+.rv-name{font-size:13px;border-bottom:1px dashed var(--blood);padding-bottom:3px}
+.stars{color:var(--gold);letter-spacing:.05em}
 
 /* item tooltips */
 .item{cursor:help;border-bottom:1px dotted currentColor}
@@ -333,6 +343,7 @@ input[type=text]{width:100%;box-sizing:border-box}
       <a class="btn98" href="#hr">&raquo; HR Dept</a>
       <a class="btn98" href="#news">&raquo; News</a>
       <a class="btn98" href="#roster">&raquo; Roster</a>
+      <a class="btn98" href="#reviews">&raquo; Reviews<span class="new">XMAS!</span></a>
       <a class="btn98" href="#raids">&raquo; Raids</a>
       <a class="btn98" href="#dkp">&raquo; DKP</a>
       <a class="btn98" href="#rules">&raquo; Rules</a>
@@ -635,6 +646,199 @@ input[type=text]{width:100%;box-sizing:border-box}
           </table>
         </div>
         <p class="hint">This table updates ITSELF from the armory!!! (I set up a robot.) Last sync: <!--ROSTER_SYNC-->2026-12-18 11:21 UTC<!--/ROSTER_SYNC--></p>
+      </section>
+
+      <section class="sec" id="reviews">
+        <h2>&raquo; Christmas Performance Reviews <span class="new">NEW!</span></h2>
+        <p class="lead">&#127876; It is that time of year!!! &#127876;</p>
+        <p>Management has gone through EVERY worker's gear on the armory. Reviews are FINAL. Christmas bonuses are not available (the guild bank has 4g).</p>
+        <p>Not happy with ur review??? Get better gear. Or <b>look urself up on the armory</b> and the robot will re-review u the next morning.</p>
+        <div class="reviews">
+<!--REVIEWS-->
+        <div class="review">
+          <p class="rv-name"><span class="cname paladin">Business Manadin</span> &middot; lvl 51 <span class="paladin">Paladin</span></p>
+          <ul>
+            <li>Spec: Retribution (0/0/21)</li>
+            <li>Gearscore: <b>282</b> (item level 27)</li>
+            <li>Rating: <span class="stars">&#9733;&#9733;&#9733;&#9734;&#9734;</span> <b>Meets expectations</b></li>
+            <li>Best work: <span class="unc">[Golden Scale Leggings]</span> (ilvl 34)</li>
+            <li>Dress code: <span class="common">Brawler&#x27;s Harness</span></li>
+            <li>&#127873; Santa's wishlist: an upgrade for ur neck (currently: <span class="unc">[Roadwatcher&#x27;s Confidence]</span> (ilvl 20))</li>
+            <li>Manager's comment: <i>&quot;Meets the bar. The bar is in Orgrimmar and it serves Thunder Ale.&quot;</i></li>
+          </ul>
+          <p class="hint">Gear checked 11/17/2026 at level 51. Old review!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Business-Manadin">Look urself up on the armory</a> to get re-reviewed.</p>
+        </div>
+        <div class="review star">
+          <p class="rv-name"><span class="cname paladin">Mador Din</span> &middot; lvl 60 <span class="paladin">Paladin</span> <span class="new">EMPLOYEE OF THE MONTH</span></p>
+          <ul>
+            <li>Spec: Protection (4/31/16)</li>
+            <li>Gearscore: <b>729</b> (item level 58)</li>
+            <li>Rating: <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>EXCEEDS EXPECTATIONS</b></li>
+            <li>Best work: <span class="rare">[Soulforge Waistguard]</span> (ilvl 65)</li>
+            <li>Dress code: <span class="common">Sweat-Stained Shirt</span></li>
+            <li>&#127873; Santa's wishlist: an upgrade for ur ring (currently: <span class="rare">[Nogg&#x27;s Gold Ring]</span> (ilvl 37))</li>
+            <li>Manager's comment: <i>&quot;Outstanding. Has been promoted to Holiday Party Planner (unpaid).&quot;</i></li>
+          </ul>
+          <p class="hint">Gear checked 12/12/2026 at level 60. <a href="https://armorywowforever.com/c/forever/eu/pvp/Mador-Din">Armory</a></p>
+        </div>
+        <div class="review">
+          <p class="rv-name"><span class="cname mage">Spider Magus</span> &middot; lvl 55 <span class="mage">Mage</span></p>
+          <ul>
+            <li>Spec: Frost (0/0/20)</li>
+            <li>Gearscore: <b>245</b> (item level 25)</li>
+            <li>Rating: <span class="stars">&#9733;&#9733;&#9734;&#9734;&#9734;</span> <b>Needs improvement</b></li>
+            <li>Best work: <span class="rare">[Ring of Power Regulation]</span> (ilvl 33)</li>
+            <li>Dress code: <span class="common">Apprentice&#x27;s Shirt</span></li>
+            <li>&#127873; Santa's wishlist: a helmet (currently: NOTHING)</li>
+            <li>Manager's comment: <i>&quot;We believe in u. Ur gear does not.&quot;</i></li>
+          </ul>
+          <p class="hint">Gear checked 11/17/2026 at level 55. Old review!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Spider-Magus">Look urself up on the armory</a> to get re-reviewed.</p>
+        </div>
+        <div class="review">
+          <p class="rv-name"><span class="cname shaman">Action Hellstorm</span> &middot; lvl 46 <span class="shaman">Shaman</span></p>
+          <ul>
+            <li>Spec: Enhancement (0/21/0)</li>
+            <li>Gearscore: <b>235</b> (item level 25)</li>
+            <li>Rating: <span class="stars">&#9733;&#9733;&#9733;&#9734;&#9734;</span> <b>Meets expectations</b></li>
+            <li>Best work: <span class="rare">[Heavehammer]</span> (ilvl 33)</li>
+            <li>Dress code: <span class="common">Primitive Mantle</span></li>
+            <li>&#127873; Santa's wishlist: an upgrade for ur legs (currently: <span class="rare">[Leggings of the Fang]</span> (ilvl 22))</li>
+            <li>Manager's comment: <i>&quot;Meets the bar. The bar is in Orgrimmar and it serves Thunder Ale.&quot;</i></li>
+          </ul>
+          <p class="hint">Gear checked 11/17/2026 at level 46. Old review!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Action-Hellstorm">Look urself up on the armory</a> to get re-reviewed.</p>
+        </div>
+        <div class="review">
+          <p class="rv-name"><span class="cname warrior">Briz Grakargath</span> &middot; lvl 40 <span class="warrior">Warrior</span></p>
+          <ul>
+            <li>Spec: Fury (0/15/0)</li>
+            <li>Gearscore: <b>164</b> (item level 18)</li>
+            <li>Rating: <span class="stars">&#9733;&#9733;&#9734;&#9734;&#9734;</span> <b>Needs improvement</b></li>
+            <li>Best work: <span class="common">[Hooded Cowl]</span> (ilvl 30)</li>
+            <li>Dress code: <span class="common">Brawler&#x27;s Harness</span></li>
+            <li>&#127873; Santa's wishlist: an upgrade for ur back (currently: <span class="rare">[Subterranean Cape]</span> (ilvl 18))</li>
+            <li>Manager's comment: <i>&quot;Gear is behind the level. Please visit a vendor before the new year.&quot;</i></li>
+          </ul>
+          <p class="hint">Gear checked 11/17/2026 at level 40. Old review!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Briz-Grakargath">Look urself up on the armory</a> to get re-reviewed.</p>
+        </div>
+        <div class="review">
+          <p class="rv-name"><span class="cname rogue">Sonny Shank</span> &middot; lvl 33 <span class="rogue">Rogue</span></p>
+          <ul>
+            <li>Spec: Combat (0/22/0)</li>
+            <li>Gearscore: <b>192</b> (item level 20)</li>
+            <li>Rating: <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span> <b>Strong performer</b></li>
+            <li>Best work: <span class="unc">[Serrated Raptor Claw]</span> (ilvl 33)</li>
+            <li>Dress code: <span class="common">Thug Shirt</span></li>
+            <li>&#127873; Santa's wishlist: a helmet (currently: NOTHING)</li>
+            <li>Manager's comment: <i>&quot;Shows real initiative. Has been seen inside dungeons on purpose.&quot;</i></li>
+          </ul>
+          <p class="hint">Gear checked 11/16/2026 at level 33. Old review!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Sonny-Shank">Look urself up on the armory</a> to get re-reviewed.</p>
+        </div>
+        <div class="review pending">
+          <p class="rv-name"><span class="cname warlock">Gombo Trollson</span> &middot; lvl 25 <span class="warlock">Warlock</span></p>
+          <p><b>Review pending.</b> HR cannot find ur file!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Gombo-Trollson">Look urself up on the armory</a> and the robot will review u tomorrow.</p>
+        </div>
+        <div class="review">
+          <p class="rv-name"><span class="cname paladin">Inthelight Weareone</span> &middot; lvl 41 <span class="paladin">Paladin</span></p>
+          <ul>
+            <li>Spec: Holy (20/0/0)</li>
+            <li>Gearscore: <b>269</b> (item level 27)</li>
+            <li>Rating: <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span> <b>Strong performer</b></li>
+            <li>Best work: <span class="rare">[Reliquary Mantle]</span> (ilvl 33)</li>
+            <li>Dress code: <span class="common">Brawler&#x27;s Harness</span></li>
+            <li>&#127873; Santa's wishlist: an upgrade for ur head (currently: <span class="unc">[Shadow Goggles]</span> (ilvl 24))</li>
+            <li>Manager's comment: <i>&quot;Solid work this quarter. Keep it up and u might get a desk.&quot;</i></li>
+          </ul>
+          <p class="hint">Gear checked 11/17/2026 at level 41. Old review!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Inthelight-Weareone">Look urself up on the armory</a> to get re-reviewed.</p>
+        </div>
+        <div class="review">
+          <p class="rv-name"><span class="cname warlock">Jokar Forever</span> &middot; lvl 37 <span class="warlock">Warlock</span></p>
+          <ul>
+            <li>Spec: Demonology (1/11/0)</li>
+            <li>Gearscore: <b>49</b> (item level 7)</li>
+            <li>Rating: <span class="stars">&#9733;&#9734;&#9734;&#9734;&#9734;</span> <b>SEE ME IN MY OFFICE</b></li>
+            <li>Best work: <span class="unc">[Greater Magic Wand]</span> (ilvl 23)</li>
+            <li>Dress code: VIOLATION (no shirt)</li>
+            <li>&#127873; Santa's wishlist: shoulders (currently: NOTHING)</li>
+            <li>Manager's comment: <i>&quot;Turned up to work missing 2 pieces of uniform. HR has been notified.&quot;</i></li>
+          </ul>
+          <p class="hint">Gear checked 11/18/2026 at level 37. Old review!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Jokar-Forever">Look urself up on the armory</a> to get re-reviewed.</p>
+        </div>
+        <div class="review">
+          <p class="rv-name"><span class="cname shaman">Vasily Blytnikov</span> &middot; lvl 53 <span class="shaman">Shaman</span></p>
+          <ul>
+            <li>Spec: Enhancement (0/21/0)</li>
+            <li>Gearscore: <b>230</b> (item level 23)</li>
+            <li>Rating: <span class="stars">&#9733;&#9733;&#9734;&#9734;&#9734;</span> <b>Needs improvement</b></li>
+            <li>Best work: <span class="rare">[Corpsemaker]</span> (ilvl 34)</li>
+            <li>Dress code: <span class="common">Primitive Mantle</span></li>
+            <li>&#127873; Santa's wishlist: an upgrade for ur hands (currently: <span class="unc">[Feral Gloves of the Tiger]</span> (ilvl 18))</li>
+            <li>Manager's comment: <i>&quot;Gear is behind the level. Please visit a vendor before the new year.&quot;</i></li>
+          </ul>
+          <p class="hint">Gear checked 11/17/2026 at level 53. Old review!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Vasily-Blytnikov">Look urself up on the armory</a> to get re-reviewed.</p>
+        </div>
+        <div class="review">
+          <p class="rv-name"><span class="cname warrior">Bainne Nathrakh</span> &middot; lvl 38 <span class="warrior">Warrior</span></p>
+          <ul>
+            <li>Spec: Protection (0/0/11)</li>
+            <li>Gearscore: <b>107</b> (item level 13)</li>
+            <li>Rating: <span class="stars">&#9733;&#9733;&#9734;&#9734;&#9734;</span> <b>Needs improvement</b></li>
+            <li>Best work: <span class="unc">[Thornwoven Shield]</span> (ilvl 24)</li>
+            <li>Dress code: <span class="common">Brawler&#x27;s Harness</span></li>
+            <li>&#127873; Santa's wishlist: a helmet (currently: NOTHING)</li>
+            <li>Manager's comment: <i>&quot;Gear is behind the level. Please visit a vendor before the new year.&quot;</i></li>
+          </ul>
+          <p class="hint">Gear checked 11/18/2026 at level 38. Old review!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Bainne-Nathrakh">Look urself up on the armory</a> to get re-reviewed.</p>
+        </div>
+        <div class="review">
+          <p class="rv-name"><span class="cname shaman">Storm Kossan</span> &middot; lvl 36 <span class="shaman">Shaman</span></p>
+          <ul>
+            <li>Spec: Elemental Combat (12/0/0)</li>
+            <li>Gearscore: <b>86</b> (item level 11)</li>
+            <li>Rating: <span class="stars">&#9733;&#9733;&#9734;&#9734;&#9734;</span> <b>Needs improvement</b></li>
+            <li>Best work: <span class="unc">[Buckled Boots]</span> (ilvl 21)</li>
+            <li>Dress code: <span class="common">Primitive Mantle</span></li>
+            <li>&#127873; Santa's wishlist: a helmet (currently: NOTHING)</li>
+            <li>Manager's comment: <i>&quot;Turned up to work missing 2 pieces of uniform. HR has been notified.&quot;</i></li>
+          </ul>
+          <p class="hint">Gear checked 11/18/2026 at level 36. Old review!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Storm-Kossan">Look urself up on the armory</a> to get re-reviewed.</p>
+        </div>
+        <div class="review">
+          <p class="rv-name"><span class="cname warrior">Vladik Blytnikov</span> &middot; lvl 20 <span class="warrior">Warrior</span></p>
+          <ul>
+            <li>Spec: Fury (0/10/0)</li>
+            <li>Gearscore: <b>127</b> (item level 14)</li>
+            <li>Rating: <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span> <b>Strong performer</b></li>
+            <li>Best work: <span class="rare">[Forsaken Greataxe]</span> (ilvl 24)</li>
+            <li>Dress code: <span class="common">Deckhand&#x27;s Shirt</span></li>
+            <li>&#127873; Santa's wishlist: a helmet (currently: NOTHING)</li>
+            <li>Manager's comment: <i>&quot;Good numbers. Management is cautiously optimistic.&quot;</i></li>
+          </ul>
+          <p class="hint">Gear checked 11/18/2026 at level 20. Old review!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Vladik-Blytnikov">Look urself up on the armory</a> to get re-reviewed.</p>
+        </div>
+        <div class="review">
+          <p class="rv-name"><span class="cname warlock">Ember Rot</span> &middot; lvl 15 <span class="warlock">Warlock</span></p>
+          <ul>
+            <li>Spec: Demonology (1/3/1)</li>
+            <li>Gearscore: <b>11</b> (item level 4)</li>
+            <li>Rating: <span class="stars">&#9733;&#9734;&#9734;&#9734;&#9734;</span> <b>SEE ME IN MY OFFICE</b></li>
+            <li>Best work: <span class="unc">[Blazing Wand]</span> (ilvl 17)</li>
+            <li>Dress code: VIOLATION (no shirt)</li>
+            <li>&#127873; Santa's wishlist: a helmet (currently: NOTHING)</li>
+            <li>Manager's comment: <i>&quot;Turned up to work missing 2 pieces of uniform. HR has been notified.&quot;</i></li>
+          </ul>
+          <p class="hint">Gear checked 11/18/2026 at level 15. Old review!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Ember-Rot">Look urself up on the armory</a> to get re-reviewed.</p>
+        </div>
+        <div class="review pending">
+          <p class="rv-name"><span class="cname paladin">Sir Holyboi</span> &middot; lvl 12 <span class="paladin">Paladin</span></p>
+          <p><b>Review pending.</b> HR cannot find ur file!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Sir-Holyboi">Look urself up on the armory</a> and the robot will review u tomorrow.</p>
+        </div>
+        <div class="review pending">
+          <p class="rv-name"><span class="cname hunter">Tini Display</span> &middot; lvl 6 <span class="hunter">Hunter</span></p>
+          <p><b>Review pending.</b> HR cannot find ur file!!! <a href="https://armorywowforever.com/c/forever/eu/pvp/Tini-Display">Look urself up on the armory</a> and the robot will review u tomorrow.</p>
+        </div>
+<!--/REVIEWS-->
+        </div>
+        <p class="hint">Reviews update ITSELF every morning from the armory!!! Rating = ur item level vs ur level. Santa's wishlist = ur worst slot.</p>
       </section>
 
       <section class="sec" id="raids">

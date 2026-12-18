@@ -25,6 +25,9 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+import blizzard
+import reviews
+
 ARMORY_URL = os.environ.get(
     "ARMORY_URL",
     "https://armorywowforever.com/g/forever/eu/pvp/group-of-workers",
@@ -36,6 +39,7 @@ PAGE = ROOT / "index.html"
 NOTES = ROOT / "roster-notes.json"
 SNAPSHOT = ROOT / "roster-data.json"
 NEWS = ROOT / "news-auto.json"
+REVIEWS = ROOT / "reviews-data.json"
 
 KEEP_POSTS = 10
 
@@ -301,13 +305,37 @@ def replace_region(page: str, marker: str, body: str, block: bool) -> str:
 
 
 def main() -> int:
-    try:
-        document = fetch(ARMORY_URL)
-    except (urllib.error.URLError, TimeoutError) as error:
-        print("armory fetch failed: %s" % error, file=sys.stderr)
-        return 1
+    # Blizzard's API is live; the armory site can lag by weeks. Use the API
+    # when its secrets are set, and fall back to the armory if it fails.
+    live = blizzard.Client.from_env()
+    members = None
+    previous = []
+    if SNAPSHOT.exists():
+        previous = json.loads(SNAPSHOT.read_text(encoding="utf-8")).get("members", [])
+    if live is not None:
+        try:
+            members = blizzard.roster(live)
+            known = {m["name"] for m in previous}
+            same = len(known & {m["name"] for m in members or []})
+            if known and same < len(known) // 2:
+                # Names spelled differently would read as everyone quitting
+                # and rejoining. Don't flood the news; use the armory.
+                print("Battle.net names don't match the roster (%d of %d), using the armory"
+                      % (same, len(known)), file=sys.stderr)
+                members = None
+            else:
+                print("roster from Battle.net API (%d members)" % len(members or []))
+        except Exception as error:
+            print("Battle.net roster failed, using the armory: %s" % error, file=sys.stderr)
+            members = None
 
-    members = parse_members(document)
+    if not members:
+        try:
+            document = fetch(ARMORY_URL)
+        except (urllib.error.URLError, TimeoutError) as error:
+            print("armory fetch failed: %s" % error, file=sys.stderr)
+            return 1
+        members = parse_members(document)
     if not members:
         print("no members parsed - markup probably changed", file=sys.stderr)
         return 1
@@ -316,10 +344,18 @@ def main() -> int:
     page = PAGE.read_text(encoding="utf-8")
     before = page
 
-    # Diff against the previous run before the snapshot is overwritten.
-    previous = []
-    if SNAPSHOT.exists():
-        previous = json.loads(SNAPSHOT.read_text(encoding="utf-8")).get("members", [])
+    # Christmas performance reviews. Never allowed to stop the roster update.
+    # Fetched first: a character's own page is fresher than the guild roster,
+    # so its level wins when it is higher (levels never go down).
+    records = None
+    try:
+        records = reviews.refresh(members, reviews.load(REVIEWS), fetch, live)
+        for member in members:
+            seen = (records.get(member["name"]) or {}).get("level")
+            if seen and int(seen) > as_int(member["level"]):
+                member["level"] = str(seen)
+    except Exception as error:
+        print("reviews skipped: %s" % error, file=sys.stderr)
 
     posts = []
     if NEWS.exists():
@@ -350,6 +386,16 @@ def main() -> int:
     page = replace_region(page, "ROSTER_COUNT", str(len(members)), False)
     page = replace_region(page, "ROSTER_SYNC", html.escape(stamp), False)
     page = replace_region(page, "AUTO_NEWS", render_news(posts), True)
+
+    if records is not None:
+        try:
+            page = replace_region(
+                page, "REVIEWS", reviews.render(members, records, CLASS_SLUG), True
+            )
+            reviews.save(REVIEWS, records)
+            print("reviews: %d of %d workers on file" % (len(records), len(members)))
+        except Exception as error:
+            print("reviews skipped: %s" % error, file=sys.stderr)
 
     SNAPSHOT.write_text(
         json.dumps({"fetched": stamp, "members": members}, indent=2) + "\n",
