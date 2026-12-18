@@ -2,10 +2,10 @@
  "members": {
   "Business Manadin": {
    "level": 52,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1797454589000,
    "gearscore": null,
-   "ilvl": 0,
+   "ilvl": 32,
    "ninja": false,
    "spec": [
     [
@@ -22,19 +22,19 @@
      "Head",
      "Icemetal Barbute",
      "RARE",
-     0
+     44
     ],
     [
      "Neck",
      "Woven Ivy Necklace",
      "RARE",
-     0
+     51
     ],
     [
      "Shoulders",
      "Revenant Shoulders of the Knight",
      "UNCOMMON",
-     0
+     51
     ],
     [
      "Shirt",
@@ -46,7 +46,7 @@
      "Chest",
      "Jade Breastplate of the Gorilla",
      "UNCOMMON",
-     0
+     53
     ],
     [
      "Waist",
@@ -58,7 +58,7 @@
      "Legs",
      "Sunscale Legplates",
      "UNCOMMON",
-     0
+     52
     ],
     [
      "Feet",
@@ -70,13 +70,13 @@
      "Wrist",
      "Bracers of Valor",
      "RARE",
-     0
+     57
     ],
     [
      "Hands",
      "Cragfists of the Knight",
      "RARE",
-     0
+     45
     ],
     [
      "Ring 1",
@@ -88,7 +88,7 @@
      "Ring 2",
      "Thallium Hoop of the Gorilla",
      "UNCOMMON",
-     0
+     39
     ],
     [
      "Trinket 1",
@@ -100,19 +100,19 @@
      "Trinket 2",
      "Rune of the Guard Captain",
      "UNCOMMON",
-     0
+     51
     ],
     [
      "Back",
      "Praetorian Cloak of the Gorilla",
      "UNCOMMON",
-     0
+     50
     ],
     [
      "Main Hand",
      "Blade of the Titans",
      "RARE",
-     0
+     49
     ],
     [
      "Tabard",
@@ -121,14 +121,28 @@
      0
     ]
    ],
+   "stats": {
+    "points": 0,
+    "potions": 143,
+    "drinks": 260,
+    "food": 177,
+    "deaths": 55,
+    "dungeons": 19,
+    "kills": 9657,
+    "falls": 5,
+    "rezzed": 1,
+    "quests": 599,
+    "flights": 112,
+    "hugs": 1
+   },
    "source": "blizzard"
   },
   "Spider Magus": {
    "level": 60,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1797555804000,
    "gearscore": null,
-   "ilvl": 0,
+   "ilvl": 24,
    "ninja": false,
    "spec": [
     [
@@ -155,13 +169,13 @@
      "Neck",
      "Arcane Crystal Pendant",
      "RARE",
-     0
+     52
     ],
     [
      "Shoulders",
      "Berylline Pads",
      "RARE",
-     0
+     36
     ],
     [
      "Shirt",
@@ -179,7 +193,7 @@
      "Waist",
      "Magister's Belt",
      "RARE",
-     0
+     58
     ],
     [
      "Legs",
@@ -191,19 +205,19 @@
      "Feet",
      "Southsea Mojo Boots",
      "UNCOMMON",
-     0
+     45
     ],
     [
      "Wrist",
      "Magister's Bindings",
      "RARE",
-     0
+     57
     ],
     [
      "Hands",
      "Magister's Gloves",
      "RARE",
-     0
+     59
     ],
     [
      "Ring 1",
@@ -227,13 +241,13 @@
      "Trinket 2",
      "Carrot on a Stick",
      "UNCOMMON",
-     0
+     50
     ],
     [
      "Back",
      "Deep Woodlands Cloak",
      "RARE",
-     0
+     51
     ],
     [
      "Main Hand",
@@ -254,14 +268,28 @@
      0
     ]
    ],
+   "stats": {
+    "points": 0,
+    "bandages": 24,
+    "potions": 74,
+    "drinks": 2181,
+    "food": 313,
+    "deaths": 51,
+    "dungeons": 32,
+    "kills": 11738,
+    "falls": 3,
+    "quests": 835,
+    "fish": 419,
+    "flights": 143
+   },
    "source": "blizzard"
   },
   "Mador Din": {
    "level": 60,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1797580722000,
    "gearscore": null,
-   "ilvl": 0,
+   "ilvl": 50,
    "ninja": false,
    "spec": [
     [
@@ -282,7 +310,7 @@
      "Head",
      "Lightforge Helm",
      "RARE",
-     0
+     62
     ],
     [
      "Neck",
@@ -294,7 +322,7 @@
      "Shoulders",
      "Soulforge Pauldrons",
      "RARE",
-     0
+     65
     ],
     [
      "Shirt",
@@ -306,43 +334,43 @@
      "Chest",
      "Deathbone Chestplate",
      "RARE",
-     0
+     61
     ],
     [
      "Waist",
      "Soulforge Waistguard",
      "RARE",
-     0
+     65
     ],
     [
      "Legs",
      "Soulforge Legguards",
      "RARE",
-     0
+     66
     ],
     [
      "Feet",
      "Soulforge Sabatons",
      "EPIC",
-     0
+     60
     ],
     [
      "Wrist",
      "Soulforge Wristguards",
      "RARE",
-     0
+     65
     ],
     [
      "Hands",
      "Soulforge Handguards",
      "EPIC",
-     0
+     55
     ],
     [
      "Ring 1",
      "Band of the Steadfast Hero",
      "RARE",
-     0
+     62
     ],
     [
      "Ring 2",
@@ -354,7 +382,7 @@
      "Trinket 1",
      "Carrot on a Stick",
      "UNCOMMON",
-     0
+     50
     ],
     [
      "Trinket 2",
@@ -366,35 +394,50 @@
      "Back",
      "Bloodmoon Cloak",
      "RARE",
-     0
+     63
     ],
     [
      "Main Hand",
      "Dragon's Call",
      "EPIC",
-     0
+     57
     ],
     [
      "Off Hand",
      "Crest of Retribution",
      "RARE",
-     0
+     60
     ],
     [
      "Ranged",
      "Libram of Divinity",
      "RARE",
-     0
+     65
     ]
    ],
+   "stats": {
+    "points": 0,
+    "potions": 54,
+    "drinks": 752,
+    "food": 276,
+    "deaths": 20,
+    "dungeons": 92,
+    "kills": 27479,
+    "falls": 1,
+    "rezzed": 3,
+    "quests": 934,
+    "fish": 376,
+    "flights": 328,
+    "hugs": 1
+   },
    "source": "blizzard"
   },
   "Action Hellstorm": {
    "level": 47,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1797454857000,
    "gearscore": null,
-   "ilvl": 0,
+   "ilvl": 21,
    "ninja": false,
    "spec": [
     [
@@ -423,7 +466,7 @@
      "Shoulders",
      "Fleshhide Shoulders",
      "RARE",
-     0
+     42
     ],
     [
      "Shirt",
@@ -447,19 +490,19 @@
      "Legs",
      "Scarlet Leggings",
      "RARE",
-     0
+     43
     ],
     [
      "Feet",
      "Excelsior Boots",
      "UNCOMMON",
-     0
+     41
     ],
     [
      "Wrist",
      "Branded Leather Bracers",
      "RARE",
-     0
+     41
     ],
     [
      "Hands",
@@ -471,7 +514,7 @@
      "Ring 1",
      "Archaedic Stone of the Tiger",
      "RARE",
-     0
+     47
     ],
     [
      "Ring 2",
@@ -483,7 +526,7 @@
      "Trinket 1",
      "Carrot on a Stick",
      "UNCOMMON",
-     0
+     50
     ],
     [
      "Trinket 2",
@@ -495,13 +538,13 @@
      "Back",
      "Jazeraint Cloak of Power",
      "UNCOMMON",
-     0
+     38
     ],
     [
      "Main Hand",
      "The Rockpounder",
      "RARE",
-     0
+     49
     ],
     [
      "Ranged",
@@ -516,14 +559,27 @@
      0
     ]
    ],
+   "stats": {
+    "points": 0,
+    "potions": 34,
+    "drinks": 320,
+    "food": 121,
+    "deaths": 25,
+    "dungeons": 23,
+    "kills": 6612,
+    "falls": 4,
+    "rezzed": 2,
+    "quests": 438,
+    "flights": 103
+   },
    "source": "blizzard"
   },
   "Briz Grakargath": {
    "level": 41,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1797455912000,
    "gearscore": null,
-   "ilvl": 0,
+   "ilvl": 33,
    "ninja": false,
    "spec": [
     [
@@ -536,91 +592,91 @@
      "Head",
      "Horned Viking Helmet",
      "RARE",
-     0
+     42
     ],
     [
      "Neck",
      "Amberglow Talisman",
      "RARE",
-     0
+     44
     ],
     [
      "Shoulders",
      "Wrangling Spaulders",
      "UNCOMMON",
-     0
+     38
     ],
     [
      "Chest",
      "Carapace of Tuten'kash",
      "RARE",
-     0
+     42
     ],
     [
      "Waist",
      "Girdle of Golem Strength",
      "RARE",
-     0
+     33
     ],
     [
      "Legs",
      "Dual Reinforced Leggings",
      "RARE",
-     0
+     37
     ],
     [
      "Feet",
      "Barbaric Iron Boots",
      "UNCOMMON",
-     0
+     36
     ],
     [
      "Wrist",
      "Gripsteel Wristguards",
      "UNCOMMON",
-     0
+     38
     ],
     [
      "Hands",
      "Chromite Gauntlets",
      "UNCOMMON",
-     0
+     44
     ],
     [
      "Ring 1",
      "Monkey Ring",
      "UNCOMMON",
-     0
+     31
     ],
     [
      "Ring 2",
      "Zircon Band of the Tiger",
      "UNCOMMON",
-     0
+     23
     ],
     [
      "Back",
      "Tigerstrike Mantle",
      "RARE",
-     0
+     34
     ],
     [
      "Main Hand",
      "Vanquisher's Sword",
      "RARE",
-     0
+     44
     ],
     [
      "Off Hand",
      "Sword of Omen",
      "RARE",
-     0
+     44
     ],
     [
      "Ranged",
      "Nail Spitter",
      "UNCOMMON",
-     0
+     36
     ],
     [
      "Tabard",
@@ -632,14 +688,26 @@
      "Ammo",
      "Heavy Shot",
      "COMMON",
-     0
+     15
     ]
    ],
+   "stats": {
+    "points": 0,
+    "bandages": 47,
+    "potions": 43,
+    "food": 186,
+    "deaths": 70,
+    "dungeons": 11,
+    "kills": 5996,
+    "rezzed": 1,
+    "quests": 324,
+    "flights": 66
+   },
    "source": "blizzard"
   },
   "Sonny Shank": {
    "level": 33,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1794954723000,
    "gearscore": null,
    "ilvl": 24,
@@ -748,14 +816,27 @@
      36
     ]
    ],
+   "stats": {
+    "points": 0,
+    "bandages": 28,
+    "potions": 53,
+    "drinks": 9,
+    "food": 98,
+    "deaths": 4,
+    "dungeons": 9,
+    "kills": 5092,
+    "quests": 355,
+    "fish": 20,
+    "flights": 92
+   },
    "source": "blizzard"
   },
   "Gombo Trollson": {
    "level": 30,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1797542509000,
    "gearscore": null,
-   "ilvl": 0,
+   "ilvl": 19,
    "ninja": false,
    "spec": [
     [
@@ -772,13 +853,13 @@
      "Head",
      "Silk Headband",
      "UNCOMMON",
-     0
+     32
     ],
     [
      "Shoulders",
      "Feline Mantle",
      "RARE",
-     0
+     28
     ],
     [
      "Shirt",
@@ -790,13 +871,13 @@
      "Chest",
      "Durable Robe of Shadow Wrath",
      "UNCOMMON",
-     0
+     34
     ],
     [
      "Waist",
      "Conjurer's Cinch of the Elder",
      "UNCOMMON",
-     0
+     34
     ],
     [
      "Legs",
@@ -808,13 +889,13 @@
      "Feet",
      "Spidersilk Boots",
      "RARE",
-     0
+     25
     ],
     [
      "Wrist",
      "Elder's Bracers of Shadow Wrath",
      "UNCOMMON",
-     0
+     31
     ],
     [
      "Hands",
@@ -826,13 +907,13 @@
      "Ring 1",
      "Inventor's League Ring",
      "UNCOMMON",
-     0
+     31
     ],
     [
      "Ring 2",
      "Seal of Sylvanas",
      "RARE",
-     0
+     29
     ],
     [
      "Trinket 1",
@@ -850,19 +931,19 @@
      "Back",
      "Feyscale Cloak",
      "RARE",
-     0
+     20
     ],
     [
      "Main Hand",
      "Staff of Soran'ruk",
      "RARE",
-     0
+     25
     ],
     [
      "Ranged",
      "Gravestone Scepter",
      "RARE",
-     0
+     29
     ],
     [
      "Tabard",
@@ -871,14 +952,24 @@
      0
     ]
    ],
+   "stats": {
+    "points": 0,
+    "drinks": 25,
+    "food": 38,
+    "deaths": 6,
+    "dungeons": 10,
+    "kills": 3340,
+    "quests": 191,
+    "flights": 64
+   },
    "source": "blizzard"
   },
   "Inthelight Weareone": {
    "level": 41,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1797370055000,
    "gearscore": null,
-   "ilvl": 0,
+   "ilvl": 17,
    "ninja": false,
    "spec": [
     [
@@ -895,13 +986,13 @@
      "Head",
      "Tusken Helm",
      "RARE",
-     0
+     33
     ],
     [
      "Neck",
      "Forest Pendant of the Sorcerer",
      "UNCOMMON",
-     0
+     38
     ],
     [
      "Shoulders",
@@ -925,7 +1016,7 @@
      "Waist",
      "Scarlet Belt",
      "RARE",
-     0
+     37
     ],
     [
      "Legs",
@@ -937,19 +1028,19 @@
      "Feet",
      "Renegade Boots of the Beast",
      "UNCOMMON",
-     0
+     36
     ],
     [
      "Wrist",
      "Scarlet Wristguards",
      "RARE",
-     0
+     36
     ],
     [
      "Hands",
      "Gauntlets of Divinity",
      "RARE",
-     0
+     44
     ],
     [
      "Ring 1",
@@ -961,7 +1052,7 @@
      "Ring 2",
      "Seal of Sylvanas",
      "RARE",
-     0
+     29
     ],
     [
      "Trinket 1",
@@ -985,7 +1076,7 @@
      "Main Hand",
      "Hand of Righteousness",
      "RARE",
-     0
+     44
     ],
     [
      "Off Hand",
@@ -994,14 +1085,27 @@
      0
     ]
    ],
+   "stats": {
+    "points": 0,
+    "bandages": 38,
+    "potions": 2,
+    "drinks": 243,
+    "food": 63,
+    "deaths": 8,
+    "dungeons": 44,
+    "kills": 7354,
+    "quests": 278,
+    "fish": 215,
+    "flights": 92
+   },
    "source": "blizzard"
   },
   "Jokar Forever": {
    "level": 37,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1796982406000,
    "gearscore": null,
-   "ilvl": 0,
+   "ilvl": 26,
    "ninja": false,
    "spec": [
     [
@@ -1018,67 +1122,67 @@
      "Head",
      "Silk Headband",
      "UNCOMMON",
-     0
+     32
     ],
     [
      "Neck",
      "Roadwatcher's Confidence",
      "UNCOMMON",
-     0
+     20
     ],
     [
      "Shoulders",
      "Regal Mantle of the Sorcerer",
      "UNCOMMON",
-     0
+     42
     ],
     [
      "Chest",
      "Green Silk Armor",
      "UNCOMMON",
-     0
+     33
     ],
     [
      "Waist",
      "Belt of Arugal",
      "RARE",
-     0
+     29
     ],
     [
      "Legs",
      "Leech Pants",
      "RARE",
-     0
+     31
     ],
     [
      "Feet",
      "Regal Boots of the Sorcerer",
      "UNCOMMON",
-     0
+     41
     ],
     [
      "Wrist",
      "Embersilk Bracelets of the Sorcerer",
      "UNCOMMON",
-     0
+     37
     ],
     [
      "Hands",
      "Conjurer's Gloves of the Sorcerer",
      "UNCOMMON",
-     0
+     36
     ],
     [
      "Ring 1",
      "Seal of Sylvanas",
      "RARE",
-     0
+     29
     ],
     [
      "Ring 2",
      "Bloodbone Band",
      "UNCOMMON",
-     0
+     35
     ],
     [
      "Trinket 1",
@@ -1090,29 +1194,41 @@
      "Back",
      "Windsong Drape",
      "UNCOMMON",
-     0
+     29
     ],
     [
      "Main Hand",
      "Staff of Soran'ruk",
      "RARE",
-     0
+     25
     ],
     [
      "Ranged",
      "Gravestone Scepter",
      "RARE",
-     0
+     29
     ]
    ],
+   "stats": {
+    "points": 0,
+    "drinks": 47,
+    "food": 76,
+    "deaths": 25,
+    "dungeons": 2,
+    "kills": 3724,
+    "falls": 2,
+    "rezzed": 12,
+    "quests": 346,
+    "flights": 82
+   },
    "source": "blizzard"
   },
   "Vasily Blytnikov": {
    "level": 60,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1797607182000,
    "gearscore": null,
-   "ilvl": 0,
+   "ilvl": 37,
    "ninja": false,
    "spec": [
     [
@@ -1129,7 +1245,7 @@
      "Head",
      "Skyfury Helm",
      "EPIC",
-     0
+     62
     ],
     [
      "Neck",
@@ -1153,19 +1269,19 @@
      "Chest",
      "Mixologist's Tunic",
      "RARE",
-     0
+     55
     ],
     [
      "Waist",
      "Bloodmail Belt",
      "RARE",
-     0
+     61
     ],
     [
      "Legs",
      "Bloodmail Legguards",
      "RARE",
-     0
+     61
     ],
     [
      "Feet",
@@ -1177,31 +1293,31 @@
      "Wrist",
      "Crushridge Bindings",
      "RARE",
-     0
+     41
     ],
     [
      "Hands",
      "Azurite Fists",
      "RARE",
-     0
+     52
     ],
     [
      "Ring 1",
      "Band of Vigor",
      "RARE",
-     0
+     58
     ],
     [
      "Ring 2",
      "Blackstone Ring",
      "RARE",
-     0
+     54
     ],
     [
      "Trinket 1",
      "Blackhand's Breadth",
      "RARE",
-     0
+     63
     ],
     [
      "Trinket 2",
@@ -1213,13 +1329,13 @@
      "Back",
      "Shadewood Cloak",
      "RARE",
-     0
+     59
     ],
     [
      "Main Hand",
      "Seeping Willow",
      "RARE",
-     0
+     63
     ],
     [
      "Ranged",
@@ -1228,14 +1344,28 @@
      0
     ]
    ],
+   "stats": {
+    "points": 0,
+    "bandages": 2,
+    "potions": 38,
+    "drinks": 1225,
+    "food": 267,
+    "deaths": 53,
+    "dungeons": 40,
+    "kills": 15496,
+    "falls": 3,
+    "rezzed": 1,
+    "quests": 797,
+    "flights": 209
+   },
    "source": "blizzard"
   },
   "Storm Kossan": {
    "level": 39,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1797550985000,
    "gearscore": null,
-   "ilvl": 0,
+   "ilvl": 21,
    "ninja": false,
    "spec": [
     [
@@ -1262,13 +1392,13 @@
      "Neck",
      "Kodobone Necklace",
      "UNCOMMON",
-     0
+     41
     ],
     [
      "Shoulders",
      "Wrangler's Mantle of the Sorcerer",
      "UNCOMMON",
-     0
+     28
     ],
     [
      "Shirt",
@@ -1280,7 +1410,7 @@
      "Chest",
      "Emblazoned Chestpiece",
      "UNCOMMON",
-     0
+     32
     ],
     [
      "Waist",
@@ -1292,7 +1422,7 @@
      "Legs",
      "Ferine Leggings",
      "RARE",
-     0
+     34
     ],
     [
      "Feet",
@@ -1304,37 +1434,37 @@
      "Wrist",
      "Archer's Bracers of the Hierophant",
      "UNCOMMON",
-     0
+     34
     ],
     [
      "Hands",
      "Oilrag Handwraps",
      "UNCOMMON",
-     0
+     31
     ],
     [
      "Ring 1",
      "Fen Ring of the Sorcerer",
      "UNCOMMON",
-     0
+     37
     ],
     [
      "Ring 2",
      "Mindbender Loop",
      "UNCOMMON",
-     0
+     36
     ],
     [
      "Back",
      "Aurora Cloak",
      "UNCOMMON",
-     0
+     37
     ],
     [
      "Main Hand",
      "Illusionary Rod",
      "RARE",
-     0
+     39
     ],
     [
      "Ranged",
@@ -1343,14 +1473,29 @@
      0
     ]
    ],
+   "stats": {
+    "points": 0,
+    "bandages": 56,
+    "potions": 28,
+    "drinks": 561,
+    "food": 180,
+    "deaths": 8,
+    "dungeons": 6,
+    "kills": 5810,
+    "falls": 4,
+    "quests": 338,
+    "fish": 170,
+    "flights": 68,
+    "hugs": 1
+   },
    "source": "blizzard"
   },
   "Bainne Nathrakh": {
    "level": 39,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1797551074000,
    "gearscore": null,
-   "ilvl": 0,
+   "ilvl": 19,
    "ninja": false,
    "spec": [
     [
@@ -1363,13 +1508,13 @@
      "Head",
      "Tusken Helm",
      "RARE",
-     0
+     33
     ],
     [
      "Neck",
      "Kodobone Necklace",
      "UNCOMMON",
-     0
+     41
     ],
     [
      "Shoulders",
@@ -1387,19 +1532,19 @@
      "Chest",
      "Shining Silver Breastplate",
      "RARE",
-     0
+     29
     ],
     [
      "Waist",
      "Bracesteel Belt",
      "UNCOMMON",
-     0
+     35
     ],
     [
      "Legs",
      "Mail Combat Leggings",
      "UNCOMMON",
-     0
+     36
     ],
     [
      "Feet",
@@ -1411,13 +1556,13 @@
      "Wrist",
      "Darkspear Armsplints",
      "UNCOMMON",
-     0
+     37
     ],
     [
      "Hands",
      "Sandspire Gloves",
      "UNCOMMON",
-     0
+     25
     ],
     [
      "Ring 1",
@@ -1429,13 +1574,13 @@
      "Ring 2",
      "Demon Band",
      "UNCOMMON",
-     0
+     24
     ],
     [
      "Back",
      "Slayer's Cape",
      "UNCOMMON",
-     0
+     27
     ],
     [
      "Main Hand",
@@ -1447,7 +1592,7 @@
      "Off Hand",
      "Vile Protector",
      "RARE",
-     0
+     41
     ],
     [
      "Ranged",
@@ -1465,17 +1610,31 @@
      "Ammo",
      "Razor Arrow",
      "COMMON",
-     0
+     30
     ]
    ],
+   "stats": {
+    "points": 0,
+    "bandages": 121,
+    "potions": 49,
+    "drinks": 6,
+    "food": 110,
+    "deaths": 10,
+    "dungeons": 6,
+    "kills": 5901,
+    "falls": 6,
+    "quests": 322,
+    "fish": 134,
+    "flights": 55
+   },
    "source": "blizzard"
   },
   "Vladik Blytnikov": {
    "level": 20,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1795825845000,
    "gearscore": null,
-   "ilvl": 0,
+   "ilvl": 7,
    "ninja": false,
    "spec": [
     [
@@ -1488,7 +1647,7 @@
      "Shoulders",
      "Rough Bronze Shoulders",
      "UNCOMMON",
-     0
+     22
     ],
     [
      "Shirt",
@@ -1506,19 +1665,19 @@
      "Waist",
      "Cinched Belt",
      "UNCOMMON",
-     0
+     15
     ],
     [
      "Legs",
      "Rough Bronze Leggings",
      "UNCOMMON",
-     0
+     21
     ],
     [
      "Feet",
      "War Paint Anklewraps",
      "UNCOMMON",
-     0
+     17
     ],
     [
      "Wrist",
@@ -1530,13 +1689,13 @@
      "Hands",
      "Cold Steel Gauntlets",
      "COMMON",
-     0
+     8
     ],
     [
      "Ring 1",
      "Bounty Hunter's Ring",
      "UNCOMMON",
-     0
+     20
     ],
     [
      "Ring 2",
@@ -1548,7 +1707,7 @@
      "Back",
      "Pagan Cape of Strength",
      "UNCOMMON",
-     0
+     18
     ],
     [
      "Main Hand",
@@ -1557,14 +1716,25 @@
      0
     ]
    ],
+   "stats": {
+    "points": 0,
+    "bandages": 12,
+    "potions": 4,
+    "food": 23,
+    "deaths": 1,
+    "dungeons": 2,
+    "kills": 1595,
+    "quests": 118,
+    "flights": 4
+   },
    "source": "blizzard"
   },
   "Ember Rot": {
    "level": 15,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1796940150000,
    "gearscore": null,
-   "ilvl": 0,
+   "ilvl": 4,
    "ninja": false,
    "spec": [
     [
@@ -1585,13 +1755,13 @@
      "Chest",
      "Journeyman's Robe",
      "UNCOMMON",
-     0
+     11
     ],
     [
      "Waist",
      "Apprentice Sash",
      "COMMON",
-     0
+     12
     ],
     [
      "Legs",
@@ -1603,19 +1773,19 @@
      "Feet",
      "Spellbinder Boots",
      "COMMON",
-     0
+     14
     ],
     [
      "Wrist",
      "Simple Bands",
      "COMMON",
-     0
+     12
     ],
     [
      "Hands",
      "Netted Gloves",
      "COMMON",
-     0
+     8
     ],
     [
      "Back",
@@ -1633,17 +1803,29 @@
      "Ranged",
      "Blazing Wand",
      "UNCOMMON",
-     0
+     17
     ]
    ],
+   "stats": {
+    "points": 0,
+    "bandages": 22,
+    "potions": 10,
+    "drinks": 43,
+    "food": 50,
+    "kills": 508,
+    "deaths": 11,
+    "quests": 94,
+    "fish": 31,
+    "flights": 4
+   },
    "source": "blizzard"
   },
   "Sir Holyboi": {
    "level": 12,
-   "fetchedAt": 1797611826284,
+   "fetchedAt": 1797612674827,
    "lastLogin": 1795896447000,
    "gearscore": null,
-   "ilvl": 0,
+   "ilvl": 3,
    "ninja": false,
    "spec": [
     [
@@ -1662,19 +1844,19 @@
      "Chest",
      "Light Chain Armor",
      "COMMON",
-     0
+     10
     ],
     [
      "Waist",
      "Light Chain Belt",
      "COMMON",
-     0
+     10
     ],
     [
      "Legs",
      "Brass Scale Pants",
      "COMMON",
-     0
+     11
     ],
     [
      "Feet",
@@ -1686,19 +1868,19 @@
      "Wrist",
      "Rustmetal Bracers",
      "COMMON",
-     0
+     5
     ],
     [
      "Hands",
      "Cold Steel Gauntlets",
      "COMMON",
-     0
+     8
     ],
     [
      "Back",
      "Worn Hide Cloak",
      "POOR",
-     0
+     10
     ],
     [
      "Main Hand",
@@ -1707,6 +1889,15 @@
      0
     ]
    ],
+   "stats": {
+    "points": 0,
+    "bandages": 2,
+    "potions": 1,
+    "food": 1,
+    "kills": 438,
+    "deaths": 3,
+    "quests": 52
+   },
    "source": "blizzard"
   }
  }
