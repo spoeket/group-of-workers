@@ -249,7 +249,7 @@ def _walk_statistics(node, out: dict) -> None:
             _walk_statistics(child, out)
 
 
-def fun_stats(client: "Client", base: str, seen: set) -> dict:
+def fun_stats(client: "Client", base: str, seen: set, raw_out: dict | None = None) -> dict:
     """A few workplace-friendly numbers, from whatever Blizzard has."""
     stats = {}
     try:
@@ -264,6 +264,8 @@ def fun_stats(client: "Client", base: str, seen: set) -> dict:
     except Exception as error:
         print("no statistics for %s: %s" % (base, error))
     seen.update(raw)
+    if raw_out is not None:
+        raw_out.update({name: int(q) for name, q in raw.items() if q})
     for name, quantity in raw.items():
         lower = name.lower()
         for key, words in STAT_PATTERNS:
@@ -322,6 +324,7 @@ def character(client: Client, display: str, now_ms: int) -> dict | None:
     if not ilvl:
         ilvl = round(sum(worn) / max(1, GEAR_SLOTS - unknown)) if worn else 0
 
+    raw: dict = {}  # every non-zero statistic, by Blizzard's name, for report.py
     return {
         "level": profile.get("level"),
         "fetchedAt": now_ms,
@@ -331,7 +334,8 @@ def character(client: Client, display: str, now_ms: int) -> dict | None:
         "ninja": False,
         "spec": spec,
         "items": items,
-        "stats": fun_stats(client, base, client.stat_names),
+        "stats": fun_stats(client, base, client.stat_names, raw),
+        "raw": raw,
         "source": "blizzard",
     }
 

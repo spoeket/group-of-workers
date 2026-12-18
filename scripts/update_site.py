@@ -27,6 +27,7 @@ from pathlib import Path
 
 import blizzard
 import newsletter
+import report
 import reviews
 
 ARMORY_URL = os.environ.get(
@@ -406,6 +407,8 @@ def main() -> int:
             )
             reviews.save(REVIEWS, records)
             print("reviews: %d of %d workers on file" % (len(records), len(members)))
+            page = replace_region(page, "REPORT", report.render(members, records, CLASS_SLUG), True)
+            page = replace_region(page, "TICKER", report.ticker(records), False)
         except Exception as error:
             print("reviews skipped: %s" % error, file=sys.stderr)
 
