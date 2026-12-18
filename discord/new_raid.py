@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Create a Raid-Helper signup event.
 
-Raid-Helper's own recurring events are a premium feature, so the Monday one is
-made by a GitHub Actions cron calling this script - see .github/workflows/
-monday-standup.yml. The same script makes a one-off event any time you want one.
+Run by hand. There is no scheduled job; make an event whenever you want one.
 
     # next Monday at the usual time, in #monday-standup
     python3 discord/new_raid.py --monday
@@ -65,8 +63,8 @@ def env_value(name: str) -> str:
 def next_weekday(now: datetime, weekday: int, hour: int, minute: int) -> datetime:
     """The next date that falls on `weekday`, at the given time.
 
-    Today counts only if the time has not passed yet, so a Monday-morning cron
-    makes that same evening's event rather than one eight days out.
+    Today counts only if the time has not passed yet, so running it on a Monday
+    morning makes that same evening's event rather than one eight days out.
     """
     candidate = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
     ahead = (weekday - now.weekday()) % 7
