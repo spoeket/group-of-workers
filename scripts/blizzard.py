@@ -60,6 +60,7 @@ class Client:
         self.secret = secret
         self.token = None
         self.items = ItemLevels()
+        self.stat_names: set = set()  # every statistic name seen, for STATS_SEEN
 
     @classmethod
     def from_env(cls) -> "Client | None":
@@ -191,6 +192,67 @@ def roster(client: Client) -> list[dict] | None:
     return members or None
 
 
+# ------------------------------------------------------------- fun stats
+
+# Our key -> words that must all appear in the Blizzard statistic's name
+# (lowercase). First match wins, so the most specific pattern goes first.
+STAT_PATTERNS = [
+    ("falls", ["deaths from falling"]),
+    ("deaths", ["total deaths"]),
+    ("quests", ["quests completed"]),
+    ("gold", ["gold looted"]),
+    ("gold", ["total gold acquired"]),
+    ("kills", ["creatures killed"]),
+    ("kills", ["total kills"]),
+    ("hearth", ["hearthstone"]),
+    ("flights", ["flight paths taken"]),
+    ("drinks", ["beverages consumed"]),
+    ("drinks", ["drinks consumed"]),
+    ("food", ["food eaten"]),
+    ("fish", ["fish caught"]),
+    ("hugs", ["hugged"]),
+    ("hugs", ["hugs"]),
+    ("dungeons", ["dungeons entered"]),
+    ("bandages", ["bandages used"]),
+    ("potions", ["health potions consumed"]),
+    ("rezzed", ["resurrected"]),
+]
+
+
+def _walk_statistics(node, out: dict) -> None:
+    for stat in node.get("statistics", []) or []:
+        name = (stat.get("name") or "").strip()
+        if name and isinstance(stat.get("quantity"), (int, float)):
+            out[name] = stat["quantity"]
+    for key in ("categories", "sub_categories"):
+        for child in node.get(key, []) or []:
+            _walk_statistics(child, out)
+
+
+def fun_stats(client: "Client", base: str, seen: set) -> dict:
+    """A few workplace-friendly numbers, from whatever Blizzard has."""
+    stats = {}
+    try:
+        summary = client.get(base + "/achievements")
+        if summary.get("total_points") is not None:
+            stats["points"] = summary["total_points"]
+    except Exception as error:
+        print("no achievements for %s: %s" % (base, error))
+    raw = {}
+    try:
+        _walk_statistics(client.get(base + "/achievements/statistics"), raw)
+    except Exception as error:
+        print("no statistics for %s: %s" % (base, error))
+    seen.update(raw)
+    for name, quantity in raw.items():
+        lower = name.lower()
+        for key, words in STAT_PATTERNS:
+            if key not in stats and all(word in lower for word in words):
+                stats[key] = int(quantity)
+                break
+    return stats
+
+
 # ------------------------------------------------------------------ review
 
 def _spec(data: dict) -> list:
@@ -246,5 +308,6 @@ def character(client: Client, display: str, now_ms: int) -> dict | None:
         "ninja": False,
         "spec": spec,
         "items": items,
+        "stats": fun_stats(client, base, client.stat_names),
         "source": "blizzard",
     }

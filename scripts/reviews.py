@@ -176,7 +176,32 @@ def spec_text(spec: list) -> str:
     return "%s (%s)" % (top, "/".join(str(points) for _, points in spec))
 
 
+QUALITY_SCORE = {"POOR": 0, "COMMON": 1, "UNCOMMON": 2, "RARE": 3, "EPIC": 4, "LEGENDARY": 5}
+# When item levels are missing we judge on item colour instead:
+# (min average quality over the uniform slots, empty = 0, stars, verdict)
+QUALITY_RATINGS = [(2.7, 5), (2.2, 4), (1.6, 3), (1.0, 2), (0.0, 1)]
+
+
+def levels_known(items: list) -> bool:
+    """True when most worn gear came with an item level."""
+    gear = [item for item in items if item[0] not in NOT_GEAR]
+    return bool(gear) and sum(1 for item in gear if item[3]) >= 0.75 * len(gear)
+
+
+def quality_average(items: list) -> float:
+    worn = {item[0]: item for item in items}
+    slots = [slot for slot, _ in UNIFORM[:ARMOUR]]
+    return sum(QUALITY_SCORE.get(worn[s][2], 1) if s in worn else 0 for s in slots) / len(slots)
+
+
 def rating(record: dict) -> tuple[int, str]:
+    items = record.get("items") or []
+    verdicts = {stars: verdict for _, stars, verdict in RATINGS}
+    if not levels_known(items):
+        average = quality_average(items)
+        for floor, stars in QUALITY_RATINGS:
+            if average >= floor:
+                return stars, verdicts[stars]
     level = record.get("level") or 1
     ratio = (record.get("ilvl") or 0) / level
     for floor, stars, verdict in RATINGS:
@@ -185,13 +210,19 @@ def rating(record: dict) -> tuple[int, str]:
     return 1, RATINGS[-1][2]
 
 
+def award_score(record: dict) -> tuple:
+    # Gear colour first: it is there for everyone, item levels sometimes aren't.
+    items = record.get("items") or []
+    ilvl = (record.get("ilvl") or 0) if levels_known(items) else 0
+    return (round(quality_average(items), 1), record.get("level") or 0, ilvl)
+
+
 def item_html(item: list) -> str:
     slot, name, quality, ilvl = item
-    return '<span class="%s">[%s]</span> (ilvl %s)' % (
-        QUALITY.get(quality, "common"),
-        html.escape(name),
-        html.escape(str(ilvl)),
-    )
+    text = '<span class="%s">[%s]</span>' % (QUALITY.get(quality, "common"), html.escape(name))
+    if ilvl:
+        text += " (ilvl %s)" % html.escape(str(ilvl))
+    return text
 
 
 def wishlist(items: list, seed: str) -> str:
@@ -202,17 +233,16 @@ def wishlist(items: list, seed: str) -> str:
     gear = [item for item in items if item[0] not in NOT_WISHED]
     if not gear:
         return "literally anything"
-    worst = min(gear, key=lambda item: item[3])
+    worst = min(gear, key=lambda item: (item[3], QUALITY_SCORE.get(item[2], 1)))
     slot = re.sub(r"\s*\d+$", "", worst[0]).lower()
     return "an upgrade for ur %s (currently: %s)" % (slot, item_html(worst))
 
 
 def best_work(items: list) -> str:
-    order = list(QUALITY)
     gear = [item for item in items if item[0] not in NOT_GEAR]
     if not gear:
         return "nothing. there is nothing."
-    top = max(gear, key=lambda item: (item[3], order.index(item[2]) if item[2] in order else 0))
+    top = max(gear, key=lambda item: (QUALITY_SCORE.get(item[2], 1), item[3]))
     return item_html(top)
 
 
@@ -229,11 +259,60 @@ def day(millis: int | None) -> str:
     return datetime.fromtimestamp(millis / 1000, timezone.utc).strftime("%m/%d/%Y")
 
 
-def card(member: dict, record: dict | None, slug_class: str, now: float, star: bool) -> str:
+def money(copper: int) -> str:
+    gold, rest = divmod(int(copper), 10000)
+    return "%sg" % "{:,}".format(gold) if gold else "%ss" % (rest // 100)
+
+
+def num(value: int) -> str:
+    return "<b>%s</b>" % "{:,}".format(int(value))
+
+
+# Timesheet lines, in the order we'd rather show them. Up to TIMESHEET_LINES.
+TIMESHEET = [
+    ("deaths", lambda s: "Workplace incidents: %s deaths%s" % (
+        num(s["deaths"]),
+        " (%s from falling. Mind the stairs)" % num(s["falls"]) if s.get("falls") else "")),
+    ("quests", lambda s: "Tasks completed: %s quests" % num(s["quests"])),
+    ("gold", lambda s: "Salary: <b>%s</b> looted" % money(s["gold"])),
+    ("kills", lambda s: "Customers handled: %s kills" % num(s["kills"])),
+    ("drinks", lambda s: "Coffee breaks: %s drinks" % num(s["drinks"])),
+    ("food", lambda s: "Lunch breaks: %s meals" % num(s["food"])),
+    ("hearth", lambda s: "Went home early: %s hearthstones" % num(s["hearth"])),
+    ("flights", lambda s: "Business trips: %s flights" % num(s["flights"])),
+    ("hugs", lambda s: "HR complaints: %s hugs" % num(s["hugs"])),
+    ("fish", lambda s: "Team fishing trips: %s fish" % num(s["fish"])),
+    ("bandages", lambda s: "First aid kit used: %s bandages" % num(s["bandages"])),
+    ("rezzed", lambda s: "Brought back from the dead: %s times" % num(s["rezzed"])),
+    ("points", lambda s: "Achievement points: %s" % num(s["points"])),
+]
+TIMESHEET_LINES = 5
+
+# Guild-wide awards: (title, how to score a record). Highest score wins; 0 never.
+AWARDS = [
+    ("EMPLOYEE OF THE MONTH", lambda r: award_score(r)),
+    ("MOST WORKPLACE INCIDENTS", lambda r: (r.get("stats") or {}).get("deaths", 0)),
+    ("HARDEST WORKER", lambda r: (r.get("stats") or {}).get("quests", 0)),
+    ("COFFEE ADDICT", lambda r: (r.get("stats") or {}).get("drinks", 0)),
+    ("HIGHEST PAID", lambda r: (r.get("stats") or {}).get("gold", 0)),
+]
+
+
+def timesheet(stats: dict) -> list[str]:
+    lines = []
+    for key, line in TIMESHEET:
+        if stats.get(key):
+            lines.append(line(stats))
+        if len(lines) == TIMESHEET_LINES:
+            break
+    return lines
+
+
+def card(member: dict, record: dict | None, slug_class: str, now: float, awards: list[str]) -> str:
     name = html.escape(member["name"])
     armory = html.escape(CHAR_URL.format(slug=slug(member["name"])))
     level = max(int(member["level"] or 0), int((record or {}).get("level") or 0))
-    award = ' <span class="new">EMPLOYEE OF THE MONTH</span>' if star else ""
+    award = "".join(' <span class="new">%s</span>' % title for title in awards)
     head = '<p class="rv-name"><span class="cname %s">%s</span> &middot; lvl %d %s%s</p>' % (
         slug_class,
         name,
@@ -261,16 +340,14 @@ def card(member: dict, record: dict | None, slug_class: str, now: float, star: b
         else pick(COMMENTS[stars], member["name"] + str(record.get("fetchedAt")))
     )
 
+    sheet = timesheet(record.get("stats") or {})
+    if not sheet and levels_known(items):  # no statistics: fall back to gear numbers
+        sheet = ["Item level: <b>%s</b>" % html.escape(str(record.get("ilvl") or 0))]
     lines = [
         "Spec: %s" % html.escape(spec_text(record.get("spec") or [])),
-        (
-            "Gearscore: <b>%s</b> (item level %s)"
-            % (html.escape(str(record["gearscore"])), html.escape(str(record.get("ilvl") or 0)))
-            if record.get("gearscore")
-            else "Item level: <b>%s</b>" % html.escape(str(record.get("ilvl") or 0))
-        ),
         'Rating: <span class="stars">%s</span> <b>%s</b>'
         % ("&#9733;" * stars + "&#9734;" * (5 - stars), verdict),
+        *sheet,
         "Best work: %s" % best_work(items),
         "Dress code: %s" % dress_code(items),
         "&#127873; Santa's wishlist: %s" % wishlist(items, member["name"]),
@@ -281,7 +358,7 @@ def card(member: dict, record: dict | None, slug_class: str, now: float, star: b
 
     checked = record.get("fetchedAt") or 0
     age_days = (now * 1000 - checked) / 86_400_000 if checked else 999
-    footer = "Gear checked %s at level %s." % (day(checked), html.escape(str(record.get("level"))))
+    footer = "Checked %s at level %s." % (day(checked), html.escape(str(record.get("level"))))
     if age_days > STALE_DAYS:
         footer += ' Old review!!! <a href="%s">Look urself up on the armory</a> to get re-reviewed.' % armory
     else:
@@ -293,25 +370,25 @@ def card(member: dict, record: dict | None, slug_class: str, now: float, star: b
         "          %s\n"
         "          <ul>\n%s\n          </ul>\n"
         '          <p class="hint">%s</p>\n'
-        "        </div>" % (" star" if star else "", head, body, footer)
+        "        </div>" % (" star" if awards else "", head, body, footer)
     )
 
 
 def render(members: list[dict], records: dict, class_slug: dict, now: float | None = None) -> str:
     now = time.time() if now is None else now
     scored = [m for m in members if m["name"] in records]
-    best = max(
-        scored,
-        key=lambda m: (records[m["name"]].get("ilvl") or 0, records[m["name"]].get("level") or 0),
-        default=None,
-    )
+    winners: dict[str, list[str]] = {}
+    for title, score in AWARDS:
+        best = max(scored, key=lambda m: score(records[m["name"]]), default=None)
+        if best is not None and score(records[best["name"]]):
+            winners.setdefault(best["name"], []).append(title)
     cards = [
         card(
             member,
             records.get(member["name"]),
             class_slug.get(member["klass"].lower(), ""),
             now,
-            best is not None and member["name"] == best["name"],
+            winners.get(member["name"], []),
         )
         for member in members
     ]
