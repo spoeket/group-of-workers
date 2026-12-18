@@ -176,7 +176,32 @@ def spec_text(spec: list) -> str:
     return "%s (%s)" % (top, "/".join(str(points) for _, points in spec))
 
 
+QUALITY_SCORE = {"POOR": 0, "COMMON": 1, "UNCOMMON": 2, "RARE": 3, "EPIC": 4, "LEGENDARY": 5}
+# When item levels are missing we judge on item colour instead:
+# (min average quality over the uniform slots, empty = 0, stars, verdict)
+QUALITY_RATINGS = [(2.7, 5), (2.2, 4), (1.6, 3), (1.0, 2), (0.0, 1)]
+
+
+def levels_known(items: list) -> bool:
+    """True when most worn gear came with an item level."""
+    gear = [item for item in items if item[0] not in NOT_GEAR]
+    return bool(gear) and sum(1 for item in gear if item[3]) >= 0.75 * len(gear)
+
+
+def quality_average(items: list) -> float:
+    worn = {item[0]: item for item in items}
+    slots = [slot for slot, _ in UNIFORM[:ARMOUR]]
+    return sum(QUALITY_SCORE.get(worn[s][2], 1) if s in worn else 0 for s in slots) / len(slots)
+
+
 def rating(record: dict) -> tuple[int, str]:
+    items = record.get("items") or []
+    verdicts = {stars: verdict for _, stars, verdict in RATINGS}
+    if not levels_known(items):
+        average = quality_average(items)
+        for floor, stars in QUALITY_RATINGS:
+            if average >= floor:
+                return stars, verdicts[stars]
     level = record.get("level") or 1
     ratio = (record.get("ilvl") or 0) / level
     for floor, stars, verdict in RATINGS:
@@ -185,13 +210,19 @@ def rating(record: dict) -> tuple[int, str]:
     return 1, RATINGS[-1][2]
 
 
+def award_score(record: dict) -> tuple:
+    # Gear colour first: it is there for everyone, item levels sometimes aren't.
+    items = record.get("items") or []
+    ilvl = (record.get("ilvl") or 0) if levels_known(items) else 0
+    return (round(quality_average(items), 1), record.get("level") or 0, ilvl)
+
+
 def item_html(item: list) -> str:
     slot, name, quality, ilvl = item
-    return '<span class="%s">[%s]</span> (ilvl %s)' % (
-        QUALITY.get(quality, "common"),
-        html.escape(name),
-        html.escape(str(ilvl)),
-    )
+    text = '<span class="%s">[%s]</span>' % (QUALITY.get(quality, "common"), html.escape(name))
+    if ilvl:
+        text += " (ilvl %s)" % html.escape(str(ilvl))
+    return text
 
 
 def wishlist(items: list, seed: str) -> str:
@@ -202,17 +233,16 @@ def wishlist(items: list, seed: str) -> str:
     gear = [item for item in items if item[0] not in NOT_WISHED]
     if not gear:
         return "literally anything"
-    worst = min(gear, key=lambda item: item[3])
+    worst = min(gear, key=lambda item: (item[3], QUALITY_SCORE.get(item[2], 1)))
     slot = re.sub(r"\s*\d+$", "", worst[0]).lower()
     return "an upgrade for ur %s (currently: %s)" % (slot, item_html(worst))
 
 
 def best_work(items: list) -> str:
-    order = list(QUALITY)
     gear = [item for item in items if item[0] not in NOT_GEAR]
     if not gear:
         return "nothing. there is nothing."
-    top = max(gear, key=lambda item: (item[3], order.index(item[2]) if item[2] in order else 0))
+    top = max(gear, key=lambda item: (QUALITY_SCORE.get(item[2], 1), item[3]))
     return item_html(top)
 
 
@@ -260,7 +290,7 @@ TIMESHEET_LINES = 5
 
 # Guild-wide awards: (title, how to score a record). Highest score wins; 0 never.
 AWARDS = [
-    ("EMPLOYEE OF THE MONTH", lambda r: ((r.get("ilvl") or 0), r.get("level") or 0)),
+    ("EMPLOYEE OF THE MONTH", lambda r: award_score(r)),
     ("MOST WORKPLACE INCIDENTS", lambda r: (r.get("stats") or {}).get("deaths", 0)),
     ("HARDEST WORKER", lambda r: (r.get("stats") or {}).get("quests", 0)),
     ("COFFEE ADDICT", lambda r: (r.get("stats") or {}).get("drinks", 0)),
@@ -311,7 +341,7 @@ def card(member: dict, record: dict | None, slug_class: str, now: float, awards:
     )
 
     sheet = timesheet(record.get("stats") or {})
-    if not sheet:  # no statistics from Blizzard: fall back to plain gear numbers
+    if not sheet and levels_known(items):  # no statistics: fall back to gear numbers
         sheet = ["Item level: <b>%s</b>" % html.escape(str(record.get("ilvl") or 0))]
     lines = [
         "Spec: %s" % html.escape(spec_text(record.get("spec") or [])),
