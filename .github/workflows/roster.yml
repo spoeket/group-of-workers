@@ -24,7 +24,7 @@ jobs:
         # Battle.net API client (develop.battle.net). Optional: without it the
         # script reads the armory site, which can be weeks out of date.
         env:
-          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID || vars.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
         run: python3 scripts/update_site.py
 
