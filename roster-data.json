@@ -1,12 +1,19 @@
 {
-  "fetched": "2026-12-18 11:21 UTC",
+  "fetched": "2026-12-18 16:37 UTC",
   "members": [
     {
       "name": "Business Manadin",
-      "level": "48",
+      "level": "52",
       "race": "Undead",
       "klass": "Paladin",
       "rank": "Guild Master"
+    },
+    {
+      "name": "Spider Magus",
+      "level": "60",
+      "race": "Troll",
+      "klass": "Mage",
+      "rank": "Rank 1"
     },
     {
       "name": "Mador Din",
@@ -16,22 +23,15 @@
       "rank": "Rank 1"
     },
     {
-      "name": "Spider Magus",
-      "level": "52",
-      "race": "Troll",
-      "klass": "Mage",
-      "rank": "Rank 1"
-    },
-    {
       "name": "Action Hellstorm",
-      "level": "45",
+      "level": "47",
       "race": "Orc",
       "klass": "Shaman",
       "rank": "Rank 1"
     },
     {
       "name": "Briz Grakargath",
-      "level": "39",
+      "level": "41",
       "race": "Orc",
       "klass": "Warrior",
       "rank": "Rank 1"
@@ -45,14 +45,14 @@
     },
     {
       "name": "Gombo Trollson",
-      "level": "25",
+      "level": "30",
       "race": "Troll",
       "klass": "Warlock",
       "rank": "Rank 1"
     },
     {
       "name": "Inthelight Weareone",
-      "level": "40",
+      "level": "41",
       "race": "Undead",
       "klass": "Paladin",
       "rank": "Rank 2"
@@ -66,23 +66,23 @@
     },
     {
       "name": "Vasily Blytnikov",
-      "level": "53",
+      "level": "60",
       "race": "Orc",
       "klass": "Shaman",
       "rank": "Rank 3"
     },
     {
-      "name": "Bainne Nathrakh",
-      "level": "37",
+      "name": "Storm Kossan",
+      "level": "39",
       "race": "Tauren",
-      "klass": "Warrior",
+      "klass": "Shaman",
       "rank": "Rank 3"
     },
     {
-      "name": "Storm Kossan",
-      "level": "36",
+      "name": "Bainne Nathrakh",
+      "level": "39",
       "race": "Tauren",
-      "klass": "Shaman",
+      "klass": "Warrior",
       "rank": "Rank 3"
     },
     {

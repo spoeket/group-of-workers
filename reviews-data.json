@@ -1,131 +1,267 @@
 {
  "members": {
   "Business Manadin": {
-   "level": 51,
-   "fetchedAt": 1794936928804,
-   "lastLogin": 1794862868000,
-   "gearscore": 282,
-   "ilvl": 27,
+   "level": 52,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1797454589000,
+   "gearscore": null,
+   "ilvl": 0,
    "ninja": false,
    "spec": [
     [
      "Holy",
-     0
-    ],
-    [
-     "Protection",
-     0
+     11
     ],
     [
      "Retribution",
-     21
+     32
     ]
    ],
    "items": [
     [
      "Head",
-     "Green Tinted Goggles",
-     "UNCOMMON",
-     30
+     "Icemetal Barbute",
+     "RARE",
+     0
     ],
     [
      "Neck",
-     "Roadwatcher's Confidence",
-     "UNCOMMON",
-     20
+     "Woven Ivy Necklace",
+     "RARE",
+     0
     ],
     [
      "Shoulders",
-     "Tanned Shoulderpads",
+     "Revenant Shoulders of the Knight",
      "UNCOMMON",
-     27
+     0
     ],
     [
      "Shirt",
      "Brawler's Harness",
      "COMMON",
-     1
+     0
     ],
     [
      "Chest",
-     "Abomination Bones",
-     "RARE",
-     20
+     "Jade Breastplate of the Gorilla",
+     "UNCOMMON",
+     0
     ],
     [
      "Waist",
-     "Saltscale Girdle",
+     "Den Champion's Binding",
      "RARE",
-     31
+     0
     ],
     [
      "Legs",
-     "Golden Scale Leggings",
+     "Sunscale Legplates",
      "UNCOMMON",
-     34
+     0
     ],
     [
      "Feet",
-     "Vilewalkers",
+     "Manascale Treads",
      "RARE",
-     22
+     0
     ],
     [
      "Wrist",
-     "Green Iron Bracers",
-     "UNCOMMON",
-     33
+     "Bracers of Valor",
+     "RARE",
+     0
     ],
     [
      "Hands",
-     "Warsong Gauntlets",
+     "Cragfists of the Knight",
      "RARE",
-     27
+     0
     ],
     [
      "Ring 1",
-     "Seal of Sylvanas",
+     "Bloodsport Band",
      "RARE",
-     29
+     0
     ],
     [
      "Ring 2",
-     "Loop of Sacrifice",
+     "Thallium Hoop of the Gorilla",
      "UNCOMMON",
-     28
+     0
     ],
     [
      "Trinket 1",
-     "Lookie's Spyglass",
-     "RARE",
-     23
+     "Jewel of the Guard Captain",
+     "UNCOMMON",
+     0
     ],
     [
      "Trinket 2",
-     "Satchel of Potions",
+     "Rune of the Guard Captain",
      "UNCOMMON",
-     33
+     0
     ],
     [
      "Back",
-     "Wolfmaster Cape",
-     "RARE",
-     27
+     "Praetorian Cloak of the Gorilla",
+     "UNCOMMON",
+     0
     ],
     [
      "Main Hand",
-     "Wolfsbane",
+     "Blade of the Titans",
      "RARE",
-     31
+     0
+    ],
+    [
+     "Tabard",
+     "Guild Tabard",
+     "COMMON",
+     0
     ]
-   ]
+   ],
+   "source": "blizzard"
+  },
+  "Spider Magus": {
+   "level": 60,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1797555804000,
+   "gearscore": null,
+   "ilvl": 0,
+   "ninja": false,
+   "spec": [
+    [
+     "Arcane",
+     32
+    ],
+    [
+     "Fire",
+     16
+    ],
+    [
+     "Frost",
+     3
+    ]
+   ],
+   "items": [
+    [
+     "Head",
+     "Magister Cowl",
+     "RARE",
+     0
+    ],
+    [
+     "Neck",
+     "Arcane Crystal Pendant",
+     "RARE",
+     0
+    ],
+    [
+     "Shoulders",
+     "Berylline Pads",
+     "RARE",
+     0
+    ],
+    [
+     "Shirt",
+     "Sweat-Stained Shirt",
+     "COMMON",
+     0
+    ],
+    [
+     "Chest",
+     "Robes of Dark Summons",
+     "RARE",
+     0
+    ],
+    [
+     "Waist",
+     "Magister's Belt",
+     "RARE",
+     0
+    ],
+    [
+     "Legs",
+     "Incanter's Pantaloons",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Feet",
+     "Southsea Mojo Boots",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Wrist",
+     "Magister's Bindings",
+     "RARE",
+     0
+    ],
+    [
+     "Hands",
+     "Magister's Gloves",
+     "RARE",
+     0
+    ],
+    [
+     "Ring 1",
+     "Jereman's Bauble",
+     "RARE",
+     0
+    ],
+    [
+     "Ring 2",
+     "Purified Ring",
+     "RARE",
+     0
+    ],
+    [
+     "Trinket 1",
+     "Zarla's Snack Pouch",
+     "RARE",
+     0
+    ],
+    [
+     "Trinket 2",
+     "Carrot on a Stick",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Back",
+     "Deep Woodlands Cloak",
+     "RARE",
+     0
+    ],
+    [
+     "Main Hand",
+     "Nanaya's Control Spire",
+     "RARE",
+     0
+    ],
+    [
+     "Ranged",
+     "Tidesong Wand",
+     "RARE",
+     0
+    ],
+    [
+     "Tabard",
+     "Guild Tabard",
+     "COMMON",
+     0
+    ]
+   ],
+   "source": "blizzard"
   },
   "Mador Din": {
    "level": 60,
-   "fetchedAt": 1797038286708,
-   "lastLogin": 1796938443000,
-   "gearscore": 729,
-   "ilvl": 58,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1797580722000,
+   "gearscore": null,
+   "ilvl": 0,
    "ninja": false,
    "spec": [
     [
@@ -146,482 +282,381 @@
      "Head",
      "Lightforge Helm",
      "RARE",
-     62
+     0
     ],
     [
      "Neck",
      "Horn of Ve'han",
      "RARE",
-     61
+     0
     ],
     [
      "Shoulders",
-     "Lightforge Spaulders",
+     "Soulforge Pauldrons",
      "RARE",
-     60
+     0
     ],
     [
      "Shirt",
      "Sweat-Stained Shirt",
      "COMMON",
-     1
+     0
     ],
     [
      "Chest",
      "Deathbone Chestplate",
      "RARE",
-     61
+     0
     ],
     [
      "Waist",
      "Soulforge Waistguard",
      "RARE",
-     65
+     0
     ],
     [
      "Legs",
-     "Reinforced Muck Protectors",
+     "Soulforge Legguards",
      "RARE",
-     62
+     0
     ],
     [
      "Feet",
-     "Grimy Metal Boots",
-     "RARE",
-     63
+     "Soulforge Sabatons",
+     "EPIC",
+     0
     ],
     [
      "Wrist",
      "Soulforge Wristguards",
      "RARE",
-     65
+     0
     ],
     [
      "Hands",
      "Soulforge Handguards",
      "EPIC",
-     55
+     0
     ],
     [
      "Ring 1",
-     "Nogg's Gold Ring",
+     "Band of the Steadfast Hero",
      "RARE",
-     37
+     0
     ],
     [
      "Ring 2",
-     "Eye of Orgrimmar",
+     "Ring of Awareness",
      "RARE",
-     60
+     0
     ],
     [
      "Trinket 1",
      "Carrot on a Stick",
      "UNCOMMON",
-     50
+     0
     ],
     [
      "Trinket 2",
      "Hyjal Postal Clasp",
      "UNCOMMON",
-     58
+     0
     ],
     [
      "Back",
      "Bloodmoon Cloak",
      "RARE",
-     63
+     0
     ],
     [
      "Main Hand",
      "Dragon's Call",
      "EPIC",
-     57
+     0
     ],
     [
      "Off Hand",
      "Crest of Retribution",
      "RARE",
-     60
+     0
     ],
     [
      "Ranged",
-     "Libram of Truth",
+     "Libram of Divinity",
      "RARE",
-     57
-    ]
-   ]
-  },
-  "Spider Magus": {
-   "level": 55,
-   "fetchedAt": 1794940282242,
-   "lastLogin": 1794939821000,
-   "gearscore": 245,
-   "ilvl": 25,
-   "ninja": false,
-   "spec": [
-    [
-     "Arcane",
      0
-    ],
-    [
-     "Fire",
-     0
-    ],
-    [
-     "Frost",
-     20
     ]
    ],
-   "items": [
-    [
-     "Neck",
-     "Roadwatcher's Confidence",
-     "UNCOMMON",
-     20
-    ],
-    [
-     "Shoulders",
-     "Ghostly Mantle",
-     "UNCOMMON",
-     27
-    ],
-    [
-     "Shirt",
-     "Apprentice's Shirt",
-     "COMMON",
-     1
-    ],
-    [
-     "Chest",
-     "Rotmender's Garb",
-     "RARE",
-     23
-    ],
-    [
-     "Waist",
-     "Rotmender's Sash",
-     "RARE",
-     22
-    ],
-    [
-     "Legs",
-     "Ghastly Trousers",
-     "UNCOMMON",
-     18
-    ],
-    [
-     "Feet",
-     "Firewalker Boots",
-     "UNCOMMON",
-     24
-    ],
-    [
-     "Wrist",
-     "Harpy Bangles",
-     "UNCOMMON",
-     27
-    ],
-    [
-     "Hands",
-     "Rotmender's Gloves",
-     "RARE",
-     22
-    ],
-    [
-     "Ring 1",
-     "Ring of Power Regulation",
-     "RARE",
-     33
-    ],
-    [
-     "Ring 2",
-     "Loop of Sacrifice",
-     "UNCOMMON",
-     28
-    ],
-    [
-     "Trinket 1",
-     "Satchel of Potions",
-     "UNCOMMON",
-     33
-    ],
-    [
-     "Trinket 2",
-     "Cursed Murloc Eye",
-     "RARE",
-     29
-    ],
-    [
-     "Back",
-     "Furs of the Earthen Ring",
-     "RARE",
-     33
-    ],
-    [
-     "Main Hand",
-     "Blade of Silverlaine",
-     "RARE",
-     26
-    ],
-    [
-     "Off Hand",
-     "Witch's Finger",
-     "RARE",
-     32
-    ],
-    [
-     "Ranged",
-     "Gravestone Scepter",
-     "RARE",
-     29
-    ]
-   ]
+   "source": "blizzard"
   },
   "Action Hellstorm": {
-   "level": 46,
-   "fetchedAt": 1794936928390,
-   "lastLogin": 1794932504000,
-   "gearscore": 235,
-   "ilvl": 25,
+   "level": 47,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1797454857000,
+   "gearscore": null,
+   "ilvl": 0,
    "ninja": false,
    "spec": [
     [
-     "Elemental",
-     0
-    ],
-    [
      "Enhancement",
-     21
+     27
     ],
     [
      "Restoration",
-     0
+     11
     ]
    ],
    "items": [
     [
      "Head",
-     "Hooded Cowl",
-     "COMMON",
-     30
+     "Polished Skullcap",
+     "RARE",
+     0
+    ],
+    [
+     "Neck",
+     "Chain of the Corruptor",
+     "RARE",
+     0
     ],
     [
      "Shoulders",
-     "Tanned Shoulderpads",
-     "UNCOMMON",
-     27
+     "Fleshhide Shoulders",
+     "RARE",
+     0
     ],
     [
      "Shirt",
      "Primitive Mantle",
      "COMMON",
-     1
+     0
     ],
     [
      "Chest",
-     "Dreamer's Chestguard",
+     "Sacrificial Chain Vest",
      "RARE",
-     32
+     0
     ],
     [
      "Waist",
-     "Deftkin Belt",
-     "UNCOMMON",
-     27
+     "Deep Ritual Girdle",
+     "RARE",
+     0
     ],
     [
      "Legs",
-     "Leggings of the Fang",
+     "Scarlet Leggings",
      "RARE",
-     22
+     0
     ],
     [
      "Feet",
-     "Grizzled Boots",
+     "Excelsior Boots",
      "UNCOMMON",
-     28
+     0
     ],
     [
      "Wrist",
-     "Cultist's Armguards",
+     "Branded Leather Bracers",
      "RARE",
-     29
+     0
     ],
     [
      "Hands",
-     "Pathfinder Gloves of Shadow Protection",
+     "Fists of Impending Doom",
      "UNCOMMON",
-     30
+     0
     ],
     [
      "Ring 1",
-     "Seal of Sylvanas",
+     "Archaedic Stone of the Tiger",
      "RARE",
-     29
+     0
     ],
     [
      "Ring 2",
-     "Band of the Fist",
-     "UNCOMMON",
-     28
+     "Bloodsport Band",
+     "RARE",
+     0
     ],
     [
      "Trinket 1",
-     "Satchel of Potions",
+     "Carrot on a Stick",
      "UNCOMMON",
-     33
+     0
+    ],
+    [
+     "Trinket 2",
+     "Emblem of Slamming",
+     "RARE",
+     0
     ],
     [
      "Back",
-     "Bright Cloak",
+     "Jazeraint Cloak of Power",
      "UNCOMMON",
-     23
+     0
     ],
     [
      "Main Hand",
-     "Heavehammer",
+     "The Rockpounder",
      "RARE",
-     33
+     0
     ],
     [
      "Ranged",
      "Totem of Charged Flames",
      "UNCOMMON",
-     10
+     0
+    ],
+    [
+     "Tabard",
+     "Guild Tabard",
+     "COMMON",
+     0
     ]
-   ]
+   ],
+   "source": "blizzard"
   },
   "Briz Grakargath": {
-   "level": 40,
-   "fetchedAt": 1794954294395,
-   "lastLogin": 1794861301000,
-   "gearscore": 164,
-   "ilvl": 18,
+   "level": 41,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1797455912000,
+   "gearscore": null,
+   "ilvl": 0,
    "ninja": false,
    "spec": [
     [
-     "Arms",
-     0
-    ],
-    [
      "Fury",
-     15
-    ],
-    [
-     "Protection",
-     0
+     31
     ]
    ],
    "items": [
     [
      "Head",
-     "Hooded Cowl",
-     "COMMON",
-     30
+     "Horned Viking Helmet",
+     "RARE",
+     0
+    ],
+    [
+     "Neck",
+     "Amberglow Talisman",
+     "RARE",
+     0
     ],
     [
      "Shoulders",
-     "Criminal's Pauldrons",
+     "Wrangling Spaulders",
      "UNCOMMON",
-     22
-    ],
-    [
-     "Shirt",
-     "Brawler's Harness",
-     "COMMON",
-     1
+     0
     ],
     [
      "Chest",
-     "Mutant Scale Breastplate",
+     "Carapace of Tuten'kash",
      "RARE",
-     23
+     0
     ],
     [
      "Waist",
-     "Atrophic Girdle",
+     "Girdle of Golem Strength",
      "RARE",
-     20
+     0
     ],
     [
      "Legs",
-     "Bonerust Leggings",
+     "Dual Reinforced Leggings",
      "RARE",
-     21
+     0
     ],
     [
      "Feet",
-     "Savage Trodders",
-     "RARE",
-     23
+     "Barbaric Iron Boots",
+     "UNCOMMON",
+     0
     ],
     [
      "Wrist",
-     "Runed Copper Bracers",
+     "Gripsteel Wristguards",
      "UNCOMMON",
-     19
+     0
     ],
     [
      "Hands",
-     "Dagmire Gauntlets",
+     "Chromite Gauntlets",
      "UNCOMMON",
-     23
+     0
     ],
     [
      "Ring 1",
-     "Loop of Sacrifice",
+     "Monkey Ring",
      "UNCOMMON",
-     28
+     0
     ],
     [
      "Ring 2",
-     "Slain Baron's Signet",
+     "Zircon Band of the Tiger",
      "UNCOMMON",
-     23
+     0
     ],
     [
      "Back",
-     "Subterranean Cape",
+     "Tigerstrike Mantle",
      "RARE",
-     18
+     0
     ],
     [
      "Main Hand",
-     "Wingblade",
+     "Vanquisher's Sword",
      "RARE",
-     24
+     0
     ],
     [
      "Off Hand",
-     "Weathered Deathstalker's Blade",
-     "UNCOMMON",
-     25
-    ]
-   ]
-  },
-  "Sonny Shank": {
-   "level": 33,
-   "fetchedAt": 1794830251331,
-   "lastLogin": 1794784909000,
-   "gearscore": 192,
-   "ilvl": 20,
-   "ninja": false,
-   "spec": [
-    [
-     "Assassination",
+     "Sword of Omen",
+     "RARE",
      0
     ],
     [
-     "Combat",
-     22
+     "Ranged",
+     "Nail Spitter",
+     "UNCOMMON",
+     0
     ],
     [
-     "Subtlety",
+     "Tabard",
+     "Guild Tabard",
+     "COMMON",
+     0
+    ],
+    [
+     "Ammo",
+     "Heavy Shot",
+     "COMMON",
      0
     ]
    ],
+   "source": "blizzard"
+  },
+  "Sonny Shank": {
+   "level": 33,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1794954723000,
+   "gearscore": null,
+   "ilvl": 24,
+   "ninja": false,
+   "spec": [
+    [
+     "Combat",
+     24
+    ]
+   ],
    "items": [
+    [
+     "Head",
+     "Elder's Hat of Stamina",
+     "UNCOMMON",
+     34
+    ],
     [
      "Neck",
      "Roadwatcher's Confidence",
@@ -660,9 +695,9 @@
     ],
     [
      "Feet",
-     "Dark Leather Boots",
-     "RARE",
-     15
+     "Stomping Boots",
+     "UNCOMMON",
+     24
     ],
     [
      "Wrist",
@@ -672,9 +707,9 @@
     ],
     [
      "Hands",
-     "Foreman's Enforcers",
+     "Bristlebark Gloves",
      "UNCOMMON",
-     21
+     24
     ],
     [
      "Ring 1",
@@ -684,9 +719,9 @@
     ],
     [
      "Ring 2",
-     "Bounty Hunter's Ring",
+     "Monkey Ring",
      "UNCOMMON",
-     20
+     32
     ],
     [
      "Back",
@@ -708,432 +743,376 @@
     ],
     [
      "Ranged",
-     "Iron Star",
-     "UNCOMMON",
-     27
+     "Quilrager Throwing Axe",
+     "RARE",
+     36
     ]
-   ]
+   ],
+   "source": "blizzard"
   },
-  "Inthelight Weareone": {
-   "level": 41,
-   "fetchedAt": 1794940282697,
-   "lastLogin": 1794773576000,
-   "gearscore": 269,
-   "ilvl": 27,
+  "Gombo Trollson": {
+   "level": 30,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1797542509000,
+   "gearscore": null,
+   "ilvl": 0,
    "ninja": false,
    "spec": [
     [
-     "Holy",
-     20
+     "Affliction",
+     14
     ],
     [
-     "Protection",
-     0
-    ],
-    [
-     "Retribution",
-     0
+     "Demonology",
+     7
     ]
    ],
    "items": [
     [
      "Head",
-     "Shadow Goggles",
+     "Silk Headband",
      "UNCOMMON",
-     24
+     0
     ],
     [
      "Shoulders",
-     "Reliquary Mantle",
+     "Feline Mantle",
      "RARE",
-     33
+     0
     ],
     [
      "Shirt",
-     "Brawler's Harness",
+     "Gray Woolen Shirt",
      "COMMON",
-     1
+     0
     ],
     [
      "Chest",
-     "Battleforge Armor of the Physician",
+     "Durable Robe of Shadow Wrath",
      "UNCOMMON",
-     29
+     0
     ],
     [
      "Waist",
-     "Saltscale Girdle",
-     "RARE",
-     31
+     "Conjurer's Cinch of the Elder",
+     "UNCOMMON",
+     0
     ],
     [
      "Legs",
-     "Battleforge Legguards of the Eagle",
-     "UNCOMMON",
-     28
+     "Filigreed Shadow Leggings",
+     "RARE",
+     0
     ],
     [
      "Feet",
-     "Rotmender's Treads",
+     "Spidersilk Boots",
      "RARE",
-     24
+     0
     ],
     [
      "Wrist",
-     "Battleforge Wristguards of the Knight",
+     "Elder's Bracers of Shadow Wrath",
      "UNCOMMON",
-     27
+     0
     ],
     [
      "Hands",
-     "Battleforge Gauntlets of the Hierophant",
+     "Tattered Mittens",
      "UNCOMMON",
-     28
+     0
     ],
     [
      "Ring 1",
-     "Seal of Sylvanas",
-     "RARE",
-     29
+     "Inventor's League Ring",
+     "UNCOMMON",
+     0
     ],
     [
      "Ring 2",
-     "Loop of Sacrifice",
-     "UNCOMMON",
-     28
+     "Seal of Sylvanas",
+     "RARE",
+     0
     ],
     [
      "Trinket 1",
-     "Transformative Cocoon",
-     "UNCOMMON",
-     30
+     "Cursed Murloc Eye",
+     "RARE",
+     0
     ],
     [
      "Trinket 2",
      "Satchel of Potions",
      "UNCOMMON",
-     33
-    ],
-    [
-     "Back",
-     "Furs of the Earthen Ring",
-     "RARE",
-     33
-    ],
-    [
-     "Main Hand",
-     "Wolfsbane",
-     "RARE",
-     31
-    ]
-   ]
-  },
-  "Jokar Forever": {
-   "level": 37,
-   "fetchedAt": 1794965470728,
-   "lastLogin": 1794511787000,
-   "gearscore": 49,
-   "ilvl": 7,
-   "ninja": false,
-   "spec": [
-    [
-     "Affliction",
-     1
-    ],
-    [
-     "Demonology",
-     11
-    ],
-    [
-     "Destruction",
      0
-    ]
-   ],
-   "items": [
-    [
-     "Neck",
-     "Roadwatcher's Confidence",
-     "UNCOMMON",
-     20
-    ],
-    [
-     "Chest",
-     "Dalaran Wizard's Robe",
-     "COMMON",
-     18
-    ],
-    [
-     "Waist",
-     "Grassland Sash",
-     "UNCOMMON",
-     20
-    ],
-    [
-     "Legs",
-     "Embroidered Leggings",
-     "UNCOMMON",
-     21
-    ],
-    [
-     "Feet",
-     "Canvas Shoes",
-     "POOR",
-     17
-    ],
-    [
-     "Wrist",
-     "Simple Bands",
-     "COMMON",
-     12
-    ],
-    [
-     "Hands",
-     "Willow Gloves of Spirit",
-     "UNCOMMON",
-     16
     ],
     [
      "Back",
-     "Barkeeper's Cloak",
-     "UNCOMMON",
-     18
+     "Feyscale Cloak",
+     "RARE",
+     0
     ],
     [
      "Main Hand",
-     "Keen Skinning Knife",
-     "UNCOMMON",
-     18
+     "Staff of Soran'ruk",
+     "RARE",
+     0
     ],
     [
      "Ranged",
-     "Greater Magic Wand",
-     "UNCOMMON",
-     23
+     "Gravestone Scepter",
+     "RARE",
+     0
+    ],
+    [
+     "Tabard",
+     "Guild Tabard",
+     "COMMON",
+     0
     ]
-   ]
+   ],
+   "source": "blizzard"
   },
-  "Vasily Blytnikov": {
-   "level": 53,
-   "fetchedAt": 1794936929221,
-   "lastLogin": 1794931713000,
-   "gearscore": 230,
-   "ilvl": 23,
+  "Inthelight Weareone": {
+   "level": 41,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1797370055000,
+   "gearscore": null,
+   "ilvl": 0,
    "ninja": false,
    "spec": [
     [
-     "Elemental",
-     0
+     "Holy",
+     31
     ],
     [
-     "Enhancement",
-     21
-    ],
-    [
-     "Restoration",
-     0
+     "Retribution",
+     1
     ]
    ],
    "items": [
     [
      "Head",
-     "Hooded Cowl",
-     "COMMON",
-     30
-    ],
-    [
-     "Shoulders",
-     "Tanned Shoulderpads",
-     "UNCOMMON",
-     27
-    ],
-    [
-     "Shirt",
-     "Primitive Mantle",
-     "COMMON",
-     1
-    ],
-    [
-     "Chest",
-     "Dreamer's Chestguard",
+     "Tusken Helm",
      "RARE",
-     32
-    ],
-    [
-     "Waist",
-     "Belt of the Fang",
-     "RARE",
-     21
-    ],
-    [
-     "Legs",
-     "Supple Bellyskin Leggings",
-     "RARE",
-     31
-    ],
-    [
-     "Feet",
-     "Grizzled Boots",
-     "UNCOMMON",
-     28
-    ],
-    [
-     "Wrist",
-     "Cultist's Armguards",
-     "RARE",
-     29
-    ],
-    [
-     "Hands",
-     "Feral Gloves of the Tiger",
-     "UNCOMMON",
-     18
-    ],
-    [
-     "Ring 1",
-     "Seal of Sylvanas",
-     "RARE",
-     29
-    ],
-    [
-     "Ring 2",
-     "Savannah Ring of the Defender",
-     "UNCOMMON",
-     28
-    ],
-    [
-     "Back",
-     "Thick Scale Cloak of the Bear",
-     "UNCOMMON",
-     29
-    ],
-    [
-     "Main Hand",
-     "Corpsemaker",
-     "RARE",
-     34
-    ],
-    [
-     "Ranged",
-     "Totem of Charged Flames",
-     "UNCOMMON",
-     10
-    ]
-   ]
-  },
-  "Bainne Nathrakh": {
-   "level": 38,
-   "fetchedAt": 1794982654401,
-   "lastLogin": 1794958671000,
-   "gearscore": 107,
-   "ilvl": 13,
-   "ninja": false,
-   "spec": [
-    [
-     "Arms",
      0
     ],
     [
-     "Fury",
+     "Neck",
+     "Forest Pendant of the Sorcerer",
+     "UNCOMMON",
      0
     ],
     [
-     "Protection",
-     11
-    ]
-   ],
-   "items": [
-    [
      "Shoulders",
-     "Rough Bronze Shoulders",
-     "UNCOMMON",
-     22
+     "Reliquary Mantle",
+     "RARE",
+     0
     ],
     [
      "Shirt",
      "Brawler's Harness",
      "COMMON",
-     1
+     0
     ],
     [
      "Chest",
-     "Rough Bronze Cuirass",
-     "UNCOMMON",
-     23
+     "Mana-Warped Chain Shirt",
+     "RARE",
+     0
     ],
     [
      "Waist",
-     "Runed Copper Belt",
-     "UNCOMMON",
-     18
+     "Scarlet Belt",
+     "RARE",
+     0
     ],
     [
      "Legs",
-     "Gargoyle Leggings",
-     "UNCOMMON",
-     18
+     "Risen Sentry's Links",
+     "RARE",
+     0
     ],
     [
      "Feet",
-     "Gemmed Copper Boots",
-     "RARE",
-     15
+     "Renegade Boots of the Beast",
+     "UNCOMMON",
+     0
     ],
     [
      "Wrist",
-     "Burnished Bracers",
-     "UNCOMMON",
-     19
+     "Scarlet Wristguards",
+     "RARE",
+     0
     ],
     [
      "Hands",
-     "Riveted Gauntlets",
-     "UNCOMMON",
-     21
+     "Gauntlets of Divinity",
+     "RARE",
+     0
     ],
     [
      "Ring 1",
-     "Bounty Hunter's Ring",
+     "Band of Crimson Light",
+     "RARE",
+     0
+    ],
+    [
+     "Ring 2",
+     "Seal of Sylvanas",
+     "RARE",
+     0
+    ],
+    [
+     "Trinket 1",
+     "Transformative Cocoon",
      "UNCOMMON",
-     20
+     0
+    ],
+    [
+     "Trinket 2",
+     "Heart of the Primeval",
+     "RARE",
+     0
     ],
     [
      "Back",
-     "Greenweave Cloak of the Tiger",
-     "UNCOMMON",
-     20
+     "Priestess Cloak",
+     "RARE",
+     0
     ],
     [
      "Main Hand",
-     "Hammer of Orgrimmar",
+     "Hand of Righteousness",
      "RARE",
-     18
+     0
     ],
     [
      "Off Hand",
-     "Thornwoven Shield",
-     "UNCOMMON",
+     "Painwalker Buckler",
+     "RARE",
+     0
+    ]
+   ],
+   "source": "blizzard"
+  },
+  "Jokar Forever": {
+   "level": 37,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1796982406000,
+   "gearscore": null,
+   "ilvl": 0,
+   "ninja": false,
+   "spec": [
+    [
+     "Affliction",
+     4
+    ],
+    [
+     "Demonology",
      24
+    ]
+   ],
+   "items": [
+    [
+     "Head",
+     "Silk Headband",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Neck",
+     "Roadwatcher's Confidence",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Shoulders",
+     "Regal Mantle of the Sorcerer",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Chest",
+     "Green Silk Armor",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Waist",
+     "Belt of Arugal",
+     "RARE",
+     0
+    ],
+    [
+     "Legs",
+     "Leech Pants",
+     "RARE",
+     0
+    ],
+    [
+     "Feet",
+     "Regal Boots of the Sorcerer",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Wrist",
+     "Embersilk Bracelets of the Sorcerer",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Hands",
+     "Conjurer's Gloves of the Sorcerer",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Ring 1",
+     "Seal of Sylvanas",
+     "RARE",
+     0
+    ],
+    [
+     "Ring 2",
+     "Bloodbone Band",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Trinket 1",
+     "Transformative Cocoon",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Back",
+     "Windsong Drape",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Main Hand",
+     "Staff of Soran'ruk",
+     "RARE",
+     0
     ],
     [
      "Ranged",
-     "Heavy Shortbow",
-     "UNCOMMON",
-     15
-    ],
-    [
-     "Ammo",
-     "Sharp Arrow",
-     "COMMON",
-     15
+     "Gravestone Scepter",
+     "RARE",
+     0
     ]
-   ]
+   ],
+   "source": "blizzard"
   },
-  "Storm Kossan": {
-   "level": 36,
-   "fetchedAt": 1794982654069,
-   "lastLogin": 1794957607000,
-   "gearscore": 86,
-   "ilvl": 11,
+  "Vasily Blytnikov": {
+   "level": 60,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1797607182000,
+   "gearscore": null,
+   "ilvl": 0,
    "ninja": false,
    "spec": [
     [
@@ -1142,101 +1121,366 @@
     ],
     [
      "Enhancement",
-     0
-    ],
-    [
-     "Restoration",
-     0
+     39
     ]
    ],
    "items": [
     [
+     "Head",
+     "Skyfury Helm",
+     "EPIC",
+     0
+    ],
+    [
+     "Neck",
+     "Sentimental Locket",
+     "RARE",
+     0
+    ],
+    [
+     "Shoulders",
+     "Savage Gladiator Shoulders",
+     "RARE",
+     0
+    ],
+    [
      "Shirt",
      "Primitive Mantle",
      "COMMON",
-     1
+     0
     ],
     [
      "Chest",
-     "Tribal Vest",
-     "UNCOMMON",
-     13
+     "Mixologist's Tunic",
+     "RARE",
+     0
     ],
     [
      "Waist",
-     "Lupine Cord of the Falcon",
-     "UNCOMMON",
-     15
+     "Bloodmail Belt",
+     "RARE",
+     0
     ],
     [
      "Legs",
-     "Dredgemire Leggings",
-     "UNCOMMON",
-     18
+     "Bloodmail Legguards",
+     "RARE",
+     0
     ],
     [
      "Feet",
-     "Buckled Boots",
-     "UNCOMMON",
-     21
+     "Octoclaw Chain Boots",
+     "RARE",
+     0
     ],
     [
      "Wrist",
-     "Savannah Bracers",
-     "UNCOMMON",
-     18
+     "Crushridge Bindings",
+     "RARE",
+     0
     ],
     [
      "Hands",
-     "Bandit Gloves of the Whale",
-     "UNCOMMON",
-     20
+     "Azurite Fists",
+     "RARE",
+     0
     ],
     [
      "Ring 1",
-     "Bounty Hunter's Ring",
+     "Band of Vigor",
+     "RARE",
+     0
+    ],
+    [
+     "Ring 2",
+     "Blackstone Ring",
+     "RARE",
+     0
+    ],
+    [
+     "Trinket 1",
+     "Blackhand's Breadth",
+     "RARE",
+     0
+    ],
+    [
+     "Trinket 2",
+     "Jewel of the Guard Captain",
      "UNCOMMON",
-     20
+     0
     ],
     [
      "Back",
-     "Scouting Cloak of Frost Protection",
-     "UNCOMMON",
-     20
+     "Shadewood Cloak",
+     "RARE",
+     0
     ],
     [
      "Main Hand",
-     "Staff of Orgrimmar",
+     "Seeping Willow",
      "RARE",
-     18
+     0
+    ],
+    [
+     "Ranged",
+     "Totem of the Maelstrom",
+     "RARE",
+     0
+    ]
+   ],
+   "source": "blizzard"
+  },
+  "Storm Kossan": {
+   "level": 39,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1797550985000,
+   "gearscore": null,
+   "ilvl": 0,
+   "ninja": false,
+   "spec": [
+    [
+     "Elemental Combat",
+     24
+    ],
+    [
+     "Enhancement",
+     1
+    ],
+    [
+     "Restoration",
+     5
+    ]
+   ],
+   "items": [
+    [
+     "Head",
+     "Geomancer Headdress",
+     "RARE",
+     0
+    ],
+    [
+     "Neck",
+     "Kodobone Necklace",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Shoulders",
+     "Wrangler's Mantle of the Sorcerer",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Shirt",
+     "Primitive Mantle",
+     "COMMON",
+     0
+    ],
+    [
+     "Chest",
+     "Emblazoned Chestpiece",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Waist",
+     "Slitherwrap Girdle",
+     "RARE",
+     0
+    ],
+    [
+     "Legs",
+     "Ferine Leggings",
+     "RARE",
+     0
+    ],
+    [
+     "Feet",
+     "Gravewalker Boots",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Wrist",
+     "Archer's Bracers of the Hierophant",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Hands",
+     "Oilrag Handwraps",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Ring 1",
+     "Fen Ring of the Sorcerer",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Ring 2",
+     "Mindbender Loop",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Back",
+     "Aurora Cloak",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Main Hand",
+     "Illusionary Rod",
+     "RARE",
+     0
     ],
     [
      "Ranged",
      "Totem of Charged Flames",
      "UNCOMMON",
-     10
+     0
     ]
-   ]
+   ],
+   "source": "blizzard"
   },
-  "Vladik Blytnikov": {
-   "level": 20,
-   "fetchedAt": 1794973338055,
-   "lastLogin": 1794819841000,
-   "gearscore": 127,
-   "ilvl": 14,
+  "Bainne Nathrakh": {
+   "level": 39,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1797551074000,
+   "gearscore": null,
+   "ilvl": 0,
    "ninja": false,
    "spec": [
     [
-     "Arms",
+     "Protection",
+     30
+    ]
+   ],
+   "items": [
+    [
+     "Head",
+     "Tusken Helm",
+     "RARE",
      0
     ],
+    [
+     "Neck",
+     "Kodobone Necklace",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Shoulders",
+     "Battle Spaulders",
+     "RARE",
+     0
+    ],
+    [
+     "Shirt",
+     "Brawler's Harness",
+     "COMMON",
+     0
+    ],
+    [
+     "Chest",
+     "Shining Silver Breastplate",
+     "RARE",
+     0
+    ],
+    [
+     "Waist",
+     "Bracesteel Belt",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Legs",
+     "Mail Combat Leggings",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Feet",
+     "Gemmed Copper Boots",
+     "RARE",
+     0
+    ],
+    [
+     "Wrist",
+     "Darkspear Armsplints",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Hands",
+     "Sandspire Gloves",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Ring 1",
+     "Boar Signet",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Ring 2",
+     "Demon Band",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Back",
+     "Slayer's Cape",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Main Hand",
+     "Bloodslash Axe",
+     "RARE",
+     0
+    ],
+    [
+     "Off Hand",
+     "Vile Protector",
+     "RARE",
+     0
+    ],
+    [
+     "Ranged",
+     "Gravespike Repeater",
+     "RARE",
+     0
+    ],
+    [
+     "Tabard",
+     "Guild Tabard",
+     "COMMON",
+     0
+    ],
+    [
+     "Ammo",
+     "Razor Arrow",
+     "COMMON",
+     0
+    ]
+   ],
+   "source": "blizzard"
+  },
+  "Vladik Blytnikov": {
+   "level": 20,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1795825845000,
+   "gearscore": null,
+   "ilvl": 0,
+   "ninja": false,
+   "spec": [
     [
      "Fury",
      10
-    ],
-    [
-     "Protection",
-     0
     ]
    ],
    "items": [
@@ -1244,87 +1488,88 @@
      "Shoulders",
      "Rough Bronze Shoulders",
      "UNCOMMON",
-     22
+     0
     ],
     [
      "Shirt",
      "Deckhand's Shirt",
      "COMMON",
-     14
+     0
     ],
     [
      "Chest",
      "Abomination Bones",
      "RARE",
-     20
+     0
     ],
     [
      "Waist",
      "Cinched Belt",
      "UNCOMMON",
-     15
+     0
     ],
     [
      "Legs",
      "Rough Bronze Leggings",
      "UNCOMMON",
-     21
+     0
     ],
     [
      "Feet",
      "War Paint Anklewraps",
      "UNCOMMON",
-     17
+     0
     ],
     [
      "Wrist",
      "Death Bindings",
      "RARE",
-     21
+     0
     ],
     [
      "Hands",
      "Cold Steel Gauntlets",
      "COMMON",
-     8
+     0
     ],
     [
      "Ring 1",
      "Bounty Hunter's Ring",
      "UNCOMMON",
-     20
+     0
     ],
     [
      "Ring 2",
      "Slain Baron's Signet",
      "UNCOMMON",
-     23
+     0
     ],
     [
      "Back",
      "Pagan Cape of Strength",
      "UNCOMMON",
-     18
+     0
     ],
     [
      "Main Hand",
      "Forsaken Greataxe",
      "RARE",
-     24
+     0
     ]
-   ]
+   ],
+   "source": "blizzard"
   },
   "Ember Rot": {
    "level": 15,
-   "fetchedAt": 1794994585515,
-   "lastLogin": 1794912748000,
-   "gearscore": 11,
-   "ilvl": 4,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1796940150000,
+   "gearscore": null,
+   "ilvl": 0,
    "ninja": false,
    "spec": [
     [
      "Affliction",
-     1
+     2
     ],
     [
      "Demonology",
@@ -1340,57 +1585,129 @@
      "Chest",
      "Journeyman's Robe",
      "UNCOMMON",
-     11
+     0
     ],
     [
      "Waist",
      "Apprentice Sash",
      "COMMON",
-     12
+     0
     ],
     [
      "Legs",
      "Patchwing Pants",
      "UNCOMMON",
-     11
+     0
     ],
     [
      "Feet",
      "Spellbinder Boots",
      "COMMON",
-     14
+     0
     ],
     [
      "Wrist",
      "Simple Bands",
      "COMMON",
-     12
+     0
     ],
     [
      "Hands",
      "Netted Gloves",
      "COMMON",
-     8
+     0
     ],
     [
      "Back",
      "Thrice-Stitched Flesh",
      "UNCOMMON",
-     13
+     0
     ],
     [
      "Main Hand",
      "Tim's Lost Rib",
      "UNCOMMON",
-     12
+     0
     ],
     [
      "Ranged",
      "Blazing Wand",
      "UNCOMMON",
-     17
+     0
     ]
-   ]
+   ],
+   "source": "blizzard"
+  },
+  "Sir Holyboi": {
+   "level": 12,
+   "fetchedAt": 1797611826284,
+   "lastLogin": 1795896447000,
+   "gearscore": null,
+   "ilvl": 0,
+   "ninja": false,
+   "spec": [
+    [
+     "Retribution",
+     3
+    ]
+   ],
+   "items": [
+    [
+     "Shirt",
+     "Brawler's Harness",
+     "COMMON",
+     0
+    ],
+    [
+     "Chest",
+     "Light Chain Armor",
+     "COMMON",
+     0
+    ],
+    [
+     "Waist",
+     "Light Chain Belt",
+     "COMMON",
+     0
+    ],
+    [
+     "Legs",
+     "Brass Scale Pants",
+     "COMMON",
+     0
+    ],
+    [
+     "Feet",
+     "Finscale Soles",
+     "UNCOMMON",
+     0
+    ],
+    [
+     "Wrist",
+     "Rustmetal Bracers",
+     "COMMON",
+     0
+    ],
+    [
+     "Hands",
+     "Cold Steel Gauntlets",
+     "COMMON",
+     0
+    ],
+    [
+     "Back",
+     "Worn Hide Cloak",
+     "POOR",
+     0
+    ],
+    [
+     "Main Hand",
+     "Driftwood Smasher",
+     "UNCOMMON",
+     0
+    ]
+   ],
+   "source": "blizzard"
   }
  }
 }
