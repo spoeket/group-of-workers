@@ -26,6 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import blizzard
+import newsletter
 import reviews
 
 ARMORY_URL = os.environ.get(
@@ -42,6 +43,7 @@ NEWS = ROOT / "news-auto.json"
 REVIEWS = ROOT / "reviews-data.json"
 ITEM_LEVELS = ROOT / "item-levels.json"
 STATS_SEEN = ROOT / "stats-seen.json"
+GUILD_NEWS = ROOT / "guild-news.json"
 
 KEEP_POSTS = 10
 
@@ -405,6 +407,20 @@ def main() -> int:
             print("reviews: %d of %d workers on file" % (len(records), len(members)))
         except Exception as error:
             print("reviews skipped: %s" % error, file=sys.stderr)
+
+    # Company Newsletter: Blizzard's guild activity feed. Keeps the last good
+    # copy when the API is unset or fails; never stops the roster update.
+    try:
+        news = newsletter.load(GUILD_NEWS)
+        if live is not None:
+            try:
+                news = blizzard.guild_news(live)
+                newsletter.save(GUILD_NEWS, news)
+            except Exception as error:
+                print("guild activity failed: %s" % error, file=sys.stderr)
+        page = replace_region(page, "GUILD_NEWS", newsletter.render(news, members, CLASS_SLUG), True)
+    except Exception as error:
+        print("newsletter skipped: %s" % error, file=sys.stderr)
 
     SNAPSHOT.write_text(
         json.dumps({"fetched": stamp, "members": members}, indent=2) + "\n",
