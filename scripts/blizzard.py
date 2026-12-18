@@ -125,12 +125,14 @@ class ItemLevels:
         self.namespace: str | None = None
         self.errors: list[str] = []
         self.by_name: dict[str, int] = {}
+        self.missing: set[str] = set()
 
     def load(self, path: Path, known: dict) -> None:
         if path.exists():
             data = json.loads(path.read_text(encoding="utf-8"))
             self.levels = {str(k): v for k, v in data.get("levels", {}).items()}
             self.namespace = data.get("namespace")
+            self.missing = set(data.get("missing", []))
         # Last resort: levels we already saw for the same item name.
         for record in known.values():
             for item in record.get("items", []):
@@ -142,6 +144,7 @@ class ItemLevels:
             "_comment": "Item id -> item level, cached from Blizzard's item endpoint. Safe to delete.",
             "namespace": self.namespace,
             "errors": self.errors[-5:],
+            "missing": sorted(self.missing, key=int),
             "levels": dict(sorted(self.levels.items(), key=lambda kv: int(kv[0]))),
         }, indent=1) + "\n", encoding="utf-8")
 
@@ -151,9 +154,12 @@ class ItemLevels:
         key = str(item_id)
         if key in self.levels:
             return self.levels[key]
-        if len(self.errors) >= 30 and not self.namespace:
-            return self.by_name.get(name, 0)  # the item endpoint isn't working; stop asking
-        spaces = [self.namespace] if self.namespace else STATIC_NAMESPACES
+        if key in self.missing or (len(self.errors) >= 30 and not self.namespace):
+            return self.by_name.get(name, 0)  # known miss, or the endpoint isn't working
+        # The namespace that worked last time first, then the others: newer
+        # Forever-only items are not in the classic namespace.
+        spaces = ([self.namespace] if self.namespace else []) + [
+            n for n in STATIC_NAMESPACES if n != self.namespace]
         for namespace in spaces:
             try:
                 data = client.get("/data/wow/item/%s" % key, namespace)
@@ -162,9 +168,10 @@ class ItemLevels:
                 continue
             level = data.get("level") or 0
             if level:
-                self.namespace = namespace
+                self.namespace = self.namespace or namespace
                 self.levels[key] = level
                 return level
+        self.missing.add(key)
         return self.by_name.get(name, 0)
 
 
@@ -204,6 +211,7 @@ STAT_PATTERNS = [
     ("gold", ["total gold acquired"]),
     ("kills", ["creatures killed"]),
     ("kills", ["total kills"]),
+    ("hearth", ["times hearthed"]),
     ("hearth", ["hearthstone"]),
     ("flights", ["flight paths taken"]),
     ("drinks", ["beverages consumed"]),
@@ -215,7 +223,19 @@ STAT_PATTERNS = [
     ("dungeons", ["dungeons entered"]),
     ("bandages", ["bandages used"]),
     ("potions", ["health potions consumed"]),
-    ("rezzed", ["resurrected"]),
+    ("rezzed", ["resurrected by priests"]),
+    ("lols", ["times lol'd"]),
+    ("waves", ["total waves"]),
+    ("cheers", ["total cheers"]),
+    ("summons", ["summons accepted"]),
+    ("drowned", ["deaths from drowning"]),
+    ("duels_lost", ["duels lost"]),
+    ("duels_won", ["duels won"]),
+    ("abandoned", ["quests abandoned"]),
+    ("camped", ["times camped"]),
+    ("critters", ["critters killed"]),
+    ("pets", ["vanity pets owned"]),
+    ("mounts", ["mounts owned"]),
 ]
 
 
@@ -294,10 +314,13 @@ def character(client: Client, display: str, now_ms: int) -> dict | None:
     except Exception:
         spec = []
 
+    # Average over the gear slots, empty ones as 0. Items whose level we
+    # couldn't find are left out rather than counted as 0.
     worn = [i[3] for i in items if i[0] not in ("Shirt", "Tabard", "Ammo")]
+    unknown = sum(1 for level in worn if not level)
     ilvl = profile.get("equipped_item_level") or profile.get("average_item_level")
     if not ilvl:
-        ilvl = round(sum(worn) / GEAR_SLOTS) if worn else 0
+        ilvl = round(sum(worn) / max(1, GEAR_SLOTS - unknown)) if worn else 0
 
     return {
         "level": profile.get("level"),

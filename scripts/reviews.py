@@ -272,21 +272,28 @@ def num(value: int) -> str:
 TIMESHEET = [
     ("deaths", lambda s: "Workplace incidents: %s deaths%s" % (
         num(s["deaths"]),
-        " (%s from falling. Mind the stairs)" % num(s["falls"]) if s.get("falls") else "")),
-    ("quests", lambda s: "Tasks completed: %s quests" % num(s["quests"])),
+        " (%s from falling. Mind the stairs)" % num(s["falls"]) if s.get("falls") else
+        " (%s drowned. Swimming is not in ur job description)" % num(s["drowned"]) if s.get("drowned") else "")),
+    ("quests", lambda s: "Tasks completed: %s quests%s" % (
+        num(s["quests"]),
+        " (%s abandoned)" % num(s["abandoned"]) if s.get("abandoned") else "")),
     ("gold", lambda s: "Salary: <b>%s</b> looted" % money(s["gold"])),
     ("kills", lambda s: "Customers handled: %s kills" % num(s["kills"])),
     ("drinks", lambda s: "Coffee breaks: %s drinks" % num(s["drinks"])),
     ("food", lambda s: "Lunch breaks: %s meals" % num(s["food"])),
     ("hearth", lambda s: "Went home early: %s hearthstones" % num(s["hearth"])),
     ("flights", lambda s: "Business trips: %s flights" % num(s["flights"])),
-    ("hugs", lambda s: "HR complaints: %s hugs" % num(s["hugs"])),
+    ("hugs", lambda s: "HR complaints: %s hug%s" % (num(s["hugs"]), "" if s["hugs"] == 1 else "s")),
+    ("lols", lambda s: "Laughed in meetings: %s times" % num(s["lols"])),
+    ("summons", lambda s: "Summoned to the office: %s times" % num(s["summons"])),
+    ("critters", lambda s: "Office pests removed: %s critters" % num(s["critters"])),
+    ("duels_lost", lambda s: "Disputes with coworkers lost: %s duels" % num(s["duels_lost"])),
     ("fish", lambda s: "Team fishing trips: %s fish" % num(s["fish"])),
     ("bandages", lambda s: "First aid kit used: %s bandages" % num(s["bandages"])),
     ("rezzed", lambda s: "Brought back from the dead: %s times" % num(s["rezzed"])),
     ("points", lambda s: "Achievement points: %s" % num(s["points"])),
 ]
-TIMESHEET_LINES = 5
+TIMESHEET_LINES = 6
 
 # Guild-wide awards: (title, how to score a record). Highest score wins; 0 never.
 AWARDS = [
@@ -295,17 +302,27 @@ AWARDS = [
     ("HARDEST WORKER", lambda r: (r.get("stats") or {}).get("quests", 0)),
     ("COFFEE ADDICT", lambda r: (r.get("stats") or {}).get("drinks", 0)),
     ("HIGHEST PAID", lambda r: (r.get("stats") or {}).get("gold", 0)),
+    ("TEAM FISHERMAN", lambda r: (r.get("stats") or {}).get("fish", 0)),
+    ("FREQUENT FLYER", lambda r: (r.get("stats") or {}).get("flights", 0)),
 ]
 
 
-def timesheet(stats: dict) -> list[str]:
-    lines = []
-    for key, line in TIMESHEET:
-        if stats.get(key):
-            lines.append(line(stats))
-        if len(lines) == TIMESHEET_LINES:
-            break
-    return lines
+ALWAYS = ("deaths", "quests")
+SPICY = ("hugs", "lols", "summons", "duels_lost", "critters", "fish")
+
+
+def timesheet(stats: dict, seed: str = "") -> list[str]:
+    """Deaths and quests for everyone, then the rarer fun ones, then a
+    per-worker mix of the rest so the cards don't all read the same."""
+    lines = {key: line for key, line in TIMESHEET}
+    have = [key for key, _ in TIMESHEET if stats.get(key)]
+    chosen = [key for key in ALWAYS if key in have]
+    chosen += [key for key in SPICY if key in have][:2]
+    rest = [key for key in have if key not in chosen]
+    rest.sort(key=lambda key: hashlib.md5((seed + key).encode("utf-8")).hexdigest())
+    chosen += rest[: max(0, TIMESHEET_LINES - len(chosen))]
+    order = [key for key, _ in TIMESHEET]
+    return [lines[key](stats) for key in sorted(chosen, key=order.index)]
 
 
 def card(member: dict, record: dict | None, slug_class: str, now: float, awards: list[str]) -> str:
@@ -340,7 +357,7 @@ def card(member: dict, record: dict | None, slug_class: str, now: float, awards:
         else pick(COMMENTS[stars], member["name"] + str(record.get("fetchedAt")))
     )
 
-    sheet = timesheet(record.get("stats") or {})
+    sheet = timesheet(record.get("stats") or {}, member["name"])
     if not sheet and levels_known(items):  # no statistics: fall back to gear numbers
         sheet = ["Item level: <b>%s</b>" % html.escape(str(record.get("ilvl") or 0))]
     lines = [

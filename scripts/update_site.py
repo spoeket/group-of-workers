@@ -352,6 +352,7 @@ def main() -> int:
     # Fetched first: a character's own page is fresher than the guild roster,
     # so its level wins when it is higher (levels never go down).
     records = None
+    stored = {}
     try:
         stored = reviews.load(REVIEWS)
         if live is not None:
@@ -414,10 +415,13 @@ def main() -> int:
         news = newsletter.load(GUILD_NEWS)
         if live is not None:
             try:
-                news = blizzard.guild_news(live)
-                newsletter.save(GUILD_NEWS, news)
+                news.update(blizzard.guild_news(live))
             except Exception as error:
                 print("guild activity failed: %s" % error, file=sys.stderr)
+        if records is not None:
+            fresh = newsletter.diary(stored, records, int(datetime.now(timezone.utc).timestamp() * 1000))
+            news["diary"] = (fresh + (news.get("diary") or []))[: newsletter.KEEP_DIARY]
+        newsletter.save(GUILD_NEWS, news)
         page = replace_region(page, "GUILD_NEWS", newsletter.render(news, members, CLASS_SLUG), True)
     except Exception as error:
         print("newsletter skipped: %s" % error, file=sys.stderr)
