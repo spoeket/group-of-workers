@@ -134,18 +134,27 @@ def parse_character(document: str) -> dict | None:
     }
 
 
-def refresh(members: list[dict], stored: dict, fetch: Callable[[str], str]) -> dict:
-    """Fetch every member's page. Keeps the old record for any that fail."""
+def refresh(members: list[dict], stored: dict, fetch: Callable[[str], str], live=None) -> dict:
+    """Fetch every member: Blizzard's API first when `live` is a blizzard.Client,
+    then the armory page. Keeps the old record for any that fail both."""
     fresh = {}
+    now_ms = int(time.time() * 1000)
     for index, member in enumerate(members):
         name = member["name"]
         if index:
             time.sleep(PAUSE_SECONDS)
-        try:
-            record = parse_character(fetch(CHAR_URL.format(slug=slug(name))))
-        except Exception as error:  # one bad page must not sink the rest
-            print("review fetch failed for %s: %s" % (name, error))
-            record = None
+        record = None
+        if live is not None:
+            try:
+                import blizzard
+                record = blizzard.character(live, name, now_ms)
+            except Exception as error:
+                print("blizzard review failed for %s: %s" % (name, error))
+        if record is None:
+            try:
+                record = parse_character(fetch(CHAR_URL.format(slug=slug(name))))
+            except Exception as error:  # one bad page must not sink the rest
+                print("armory review failed for %s: %s" % (name, error))
         if record is None:
             record = stored.get(name)
         if record is not None:
@@ -254,8 +263,12 @@ def card(member: dict, record: dict | None, slug_class: str, now: float, star: b
 
     lines = [
         "Spec: %s" % html.escape(spec_text(record.get("spec") or [])),
-        "Gearscore: <b>%s</b> (item level %s)"
-        % (html.escape(str(record.get("gearscore") or 0)), html.escape(str(record.get("ilvl") or 0))),
+        (
+            "Gearscore: <b>%s</b> (item level %s)"
+            % (html.escape(str(record["gearscore"])), html.escape(str(record.get("ilvl") or 0)))
+            if record.get("gearscore")
+            else "Item level: <b>%s</b>" % html.escape(str(record.get("ilvl") or 0))
+        ),
         'Rating: <span class="stars">%s</span> <b>%s</b>'
         % ("&#9733;" * stars + "&#9734;" * (5 - stars), verdict),
         "Best work: %s" % best_work(items),
@@ -287,7 +300,11 @@ def card(member: dict, record: dict | None, slug_class: str, now: float, star: b
 def render(members: list[dict], records: dict, class_slug: dict, now: float | None = None) -> str:
     now = time.time() if now is None else now
     scored = [m for m in members if m["name"] in records]
-    best = max(scored, key=lambda m: records[m["name"]].get("gearscore") or 0, default=None)
+    best = max(
+        scored,
+        key=lambda m: (records[m["name"]].get("ilvl") or 0, records[m["name"]].get("level") or 0),
+        default=None,
+    )
     cards = [
         card(
             member,

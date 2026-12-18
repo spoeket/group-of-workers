@@ -28,6 +28,14 @@ each card shows when its gear was checked and tells old ones to look
 themselves up. A failed character fetch keeps the old card, and the reviews can
 never stop the roster update. Wording lives in `scripts/reviews.py`.
 
+**Battle.net API (optional, recommended).** The armory site only refreshes a
+character when a person looks them up, so it can be weeks behind. With a free
+client from https://develop.battle.net stored as the repository secrets
+`BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET`, the job reads the roster and
+each character straight from Blizzard (`scripts/blizzard.py`) and only falls
+back to the armory when that fails. If Blizzard's names stop matching the
+roster it also falls back, rather than posting that everyone quit and rejoined.
+
 It refuses to write anything if the armory can't be reached or if no members
 can be parsed, so a bad day at the armory can neither blank the roster nor
 invent news.
