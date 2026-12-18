@@ -41,6 +41,7 @@ SNAPSHOT = ROOT / "roster-data.json"
 NEWS = ROOT / "news-auto.json"
 REVIEWS = ROOT / "reviews-data.json"
 ITEM_LEVELS = ROOT / "item-levels.json"
+STATS_SEEN = ROOT / "stats-seen.json"
 
 KEEP_POSTS = 10
 
@@ -356,6 +357,8 @@ def main() -> int:
         records = reviews.refresh(members, stored, fetch, live)
         if live is not None:
             live.items.save(ITEM_LEVELS)
+            # Every statistic Blizzard offers, so new fun lines are easy to add.
+            STATS_SEEN.write_text(json.dumps(sorted(live.stat_names), indent=1) + "\n", encoding="utf-8")
         for member in members:
             seen = (records.get(member["name"]) or {}).get("level")
             if seen and int(seen) > as_int(member["level"]):
