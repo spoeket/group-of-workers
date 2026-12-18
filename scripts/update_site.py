@@ -25,6 +25,8 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+import reviews
+
 ARMORY_URL = os.environ.get(
     "ARMORY_URL",
     "https://armorywowforever.com/g/forever/eu/pvp/group-of-workers",
@@ -36,6 +38,7 @@ PAGE = ROOT / "index.html"
 NOTES = ROOT / "roster-notes.json"
 SNAPSHOT = ROOT / "roster-data.json"
 NEWS = ROOT / "news-auto.json"
+REVIEWS = ROOT / "reviews-data.json"
 
 KEEP_POSTS = 10
 
@@ -350,6 +353,17 @@ def main() -> int:
     page = replace_region(page, "ROSTER_COUNT", str(len(members)), False)
     page = replace_region(page, "ROSTER_SYNC", html.escape(stamp), False)
     page = replace_region(page, "AUTO_NEWS", render_news(posts), True)
+
+    # Christmas performance reviews. Never allowed to stop the roster update.
+    try:
+        records = reviews.refresh(members, reviews.load(REVIEWS), fetch)
+        page = replace_region(
+            page, "REVIEWS", reviews.render(members, records, CLASS_SLUG), True
+        )
+        reviews.save(REVIEWS, records)
+        print("reviews: %d of %d workers on file" % (len(records), len(members)))
+    except Exception as error:
+        print("reviews skipped: %s" % error, file=sys.stderr)
 
     SNAPSHOT.write_text(
         json.dumps({"fetched": stamp, "members": members}, indent=2) + "\n",

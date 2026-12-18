@@ -18,6 +18,16 @@ anything happened, adds one post in the Guild Master's voice covering dings,
 new members, promotions and leavers. One post per run, so a busy week can't
 flood the page. The last 10 posts are kept, in `news-auto.json`.
 
+**The Christmas performance reviews** — one card per worker with gearscore,
+item level, spec, a star rating (item level vs level), best item, shirt,
+Santa's wishlist (an empty slot, or the worst item) and a manager's comment.
+Built from the JSON each armory character page carries, kept in
+`reviews-data.json`, and written between the `<!--REVIEWS-->` markers. The
+armory only refreshes a character when someone looks them up on the site, so
+each card shows when its gear was checked and tells old ones to look
+themselves up. A failed character fetch keeps the old card, and the reviews can
+never stop the roster update. Wording lives in `scripts/reviews.py`.
+
 It refuses to write anything if the armory can't be reached or if no members
 can be parsed, so a bad day at the armory can neither blank the roster nor
 invent news.
