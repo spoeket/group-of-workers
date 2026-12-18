@@ -311,3 +311,43 @@ def character(client: Client, display: str, now_ms: int) -> dict | None:
         "stats": fun_stats(client, base, client.stat_names),
         "source": "blizzard",
     }
+
+
+# ------------------------------------------------------------------- guild
+
+def guild_news(client: Client) -> dict:
+    """Guild summary and the recent activity feed, flattened for the page."""
+    base = "/data/wow/guild/%s" % GUILD_SLUG
+    summary = {}
+    try:
+        data = client.get(base)
+        summary = {
+            "points": data.get("achievement_points"),
+            "members": data.get("member_count"),
+            "founded": data.get("created_timestamp"),
+        }
+    except Exception as error:
+        print("no guild summary: %s" % error)
+
+    events = []
+    data = client.get(base + "/activity")
+    for entry in data.get("activities", []) or []:
+        when = entry.get("timestamp")
+        if "character_achievement" in entry:
+            body = entry["character_achievement"] or {}
+            events.append({
+                "kind": "achievement",
+                "who": display_name(body.get("character") or {}),
+                "what": (body.get("achievement") or {}).get("name", ""),
+                "when": when,
+            })
+        elif "encounter_completed" in entry:
+            body = entry["encounter_completed"] or {}
+            events.append({
+                "kind": "boss",
+                "who": "",
+                "what": (body.get("encounter") or {}).get("name", ""),
+                "mode": (body.get("mode") or {}).get("name", ""),
+                "when": when,
+            })
+    return {"summary": summary, "events": [e for e in events if e["what"]]}
