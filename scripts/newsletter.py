@@ -39,6 +39,8 @@ def diary(before: dict, after: dict, when_ms: int) -> list[dict]:
         if not old:  # first time we see their stats: nothing to compare
             continue
         for rank, (key, least, line) in enumerate(DIARY):
+            if key not in old:  # newly tracked stat: no "before" to compare
+                continue
             change = int(new.get(key) or 0) - int(old.get(key) or 0)
             if change >= least:
                 found.append((rank, -change, {"kind": "diary", "who": name, "key": key,
