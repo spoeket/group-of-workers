@@ -2,7 +2,7 @@
  "members": {
   "Business Manadin": {
    "level": 52,
-   "fetchedAt": 1797612674827,
+   "fetchedAt": 1797677260679,
    "lastLogin": 1797454589000,
    "gearscore": null,
    "ilvl": 32,
@@ -139,23 +139,19 @@
   },
   "Spider Magus": {
    "level": 60,
-   "fetchedAt": 1797612674827,
-   "lastLogin": 1797555804000,
+   "fetchedAt": 1797677260679,
+   "lastLogin": 1797646615000,
    "gearscore": null,
    "ilvl": 24,
    "ninja": false,
    "spec": [
     [
      "Arcane",
-     32
-    ],
-    [
-     "Fire",
-     16
+     18
     ],
     [
      "Frost",
-     3
+     33
     ]
    ],
    "items": [
@@ -274,22 +270,22 @@
     "potions": 74,
     "drinks": 2181,
     "food": 313,
-    "deaths": 51,
+    "deaths": 54,
     "dungeons": 32,
-    "kills": 11738,
+    "kills": 11745,
     "falls": 3,
-    "quests": 835,
+    "quests": 836,
     "fish": 419,
-    "flights": 143
+    "flights": 147
    },
    "source": "blizzard"
   },
   "Mador Din": {
    "level": 60,
-   "fetchedAt": 1797612674827,
-   "lastLogin": 1797580722000,
+   "fetchedAt": 1797677260679,
+   "lastLogin": 1797662016000,
    "gearscore": null,
-   "ilvl": 50,
+   "ilvl": 47,
    "ninja": false,
    "spec": [
     [
@@ -380,14 +376,14 @@
     ],
     [
      "Trinket 1",
-     "Carrot on a Stick",
-     "UNCOMMON",
-     50
+     "Defender's Grip Stabilizer",
+     "RARE",
+     0
     ],
     [
      "Trinket 2",
-     "Hyjal Postal Clasp",
-     "UNCOMMON",
+     "Fingerbreaker Stamp",
+     "RARE",
      0
     ],
     [
@@ -418,31 +414,31 @@
    "stats": {
     "points": 0,
     "potions": 54,
-    "drinks": 752,
+    "drinks": 768,
     "food": 276,
     "deaths": 20,
-    "dungeons": 92,
-    "kills": 27479,
+    "dungeons": 93,
+    "kills": 27948,
     "falls": 1,
     "rezzed": 3,
     "quests": 934,
     "fish": 376,
-    "flights": 328,
+    "flights": 329,
     "hugs": 1
    },
    "source": "blizzard"
   },
   "Action Hellstorm": {
-   "level": 47,
-   "fetchedAt": 1797612674827,
-   "lastLogin": 1797454857000,
+   "level": 48,
+   "fetchedAt": 1797677260679,
+   "lastLogin": 1797629034000,
    "gearscore": null,
    "ilvl": 21,
    "ninja": false,
    "spec": [
     [
      "Enhancement",
-     27
+     28
     ],
     [
      "Restoration",
@@ -561,30 +557,30 @@
    ],
    "stats": {
     "points": 0,
-    "potions": 34,
-    "drinks": 320,
-    "food": 121,
+    "potions": 35,
+    "drinks": 322,
+    "food": 123,
     "deaths": 25,
     "dungeons": 23,
-    "kills": 6612,
+    "kills": 6668,
     "falls": 4,
     "rezzed": 2,
-    "quests": 438,
-    "flights": 103
+    "quests": 443,
+    "flights": 105
    },
    "source": "blizzard"
   },
   "Briz Grakargath": {
-   "level": 41,
-   "fetchedAt": 1797612674827,
-   "lastLogin": 1797455912000,
+   "level": 42,
+   "fetchedAt": 1797677260679,
+   "lastLogin": 1797666659000,
    "gearscore": null,
    "ilvl": 33,
    "ninja": false,
    "spec": [
     [
      "Fury",
-     31
+     33
     ]
    ],
    "items": [
@@ -695,19 +691,19 @@
     "points": 0,
     "bandages": 47,
     "potions": 43,
-    "food": 186,
-    "deaths": 70,
+    "food": 192,
+    "deaths": 71,
     "dungeons": 11,
-    "kills": 5996,
+    "kills": 6162,
     "rezzed": 1,
-    "quests": 324,
-    "flights": 66
+    "quests": 337,
+    "flights": 68
    },
    "source": "blizzard"
   },
   "Sonny Shank": {
    "level": 33,
-   "fetchedAt": 1797612674827,
+   "fetchedAt": 1797677260679,
    "lastLogin": 1794954723000,
    "gearscore": null,
    "ilvl": 24,
@@ -833,7 +829,7 @@
   },
   "Gombo Trollson": {
    "level": 30,
-   "fetchedAt": 1797612674827,
+   "fetchedAt": 1797677260679,
    "lastLogin": 1797542509000,
    "gearscore": null,
    "ilvl": 19,
@@ -966,7 +962,7 @@
   },
   "Inthelight Weareone": {
    "level": 41,
-   "fetchedAt": 1797612674827,
+   "fetchedAt": 1797677260679,
    "lastLogin": 1797370055000,
    "gearscore": null,
    "ilvl": 17,
@@ -1102,7 +1098,7 @@
   },
   "Jokar Forever": {
    "level": 37,
-   "fetchedAt": 1797612674827,
+   "fetchedAt": 1797677260679,
    "lastLogin": 1796982406000,
    "gearscore": null,
    "ilvl": 26,
@@ -1225,8 +1221,8 @@
   },
   "Vasily Blytnikov": {
    "level": 60,
-   "fetchedAt": 1797612674827,
-   "lastLogin": 1797607182000,
+   "fetchedAt": 1797677260679,
+   "lastLogin": 1797633466000,
    "gearscore": null,
    "ilvl": 37,
    "ninja": false,
@@ -1348,24 +1344,24 @@
     "points": 0,
     "bandages": 2,
     "potions": 38,
-    "drinks": 1225,
-    "food": 267,
-    "deaths": 53,
-    "dungeons": 40,
-    "kills": 15496,
+    "drinks": 1263,
+    "food": 271,
+    "deaths": 54,
+    "dungeons": 41,
+    "kills": 15981,
     "falls": 3,
     "rezzed": 1,
-    "quests": 797,
-    "flights": 209
+    "quests": 800,
+    "flights": 213
    },
    "source": "blizzard"
   },
   "Storm Kossan": {
-   "level": 39,
-   "fetchedAt": 1797612674827,
-   "lastLogin": 1797550985000,
+   "level": 40,
+   "fetchedAt": 1797677260679,
+   "lastLogin": 1797640153000,
    "gearscore": null,
-   "ilvl": 21,
+   "ilvl": 15,
    "ninja": false,
    "spec": [
     [
@@ -1378,14 +1374,14 @@
     ],
     [
      "Restoration",
-     5
+     6
     ]
    ],
    "items": [
     [
      "Head",
-     "Geomancer Headdress",
-     "RARE",
+     "Saltseer's Helm",
+     "UNCOMMON",
      0
     ],
     [
@@ -1396,9 +1392,9 @@
     ],
     [
      "Shoulders",
-     "Wrangler's Mantle of the Sorcerer",
+     "Sentinel Shoulders of Spirit",
      "UNCOMMON",
-     28
+     38
     ],
     [
      "Shirt",
@@ -1408,9 +1404,9 @@
     ],
     [
      "Chest",
-     "Emblazoned Chestpiece",
+     "Archer's Jerkin of the Physician",
      "UNCOMMON",
-     32
+     38
     ],
     [
      "Waist",
@@ -1420,9 +1416,9 @@
     ],
     [
      "Legs",
-     "Ferine Leggings",
+     "Brinebelly Leggings",
      "RARE",
-     34
+     0
     ],
     [
      "Feet",
@@ -1438,9 +1434,9 @@
     ],
     [
      "Hands",
-     "Oilrag Handwraps",
+     "Sentinel Gloves of the Owl",
      "UNCOMMON",
-     31
+     37
     ],
     [
      "Ring 1",
@@ -1456,15 +1452,15 @@
     ],
     [
      "Back",
-     "Aurora Cloak",
+     "South Seas Shroud",
      "UNCOMMON",
-     37
+     0
     ],
     [
      "Main Hand",
-     "Illusionary Rod",
+     "Bloodspine Staff",
      "RARE",
-     39
+     0
     ],
     [
      "Ranged",
@@ -1476,31 +1472,31 @@
    "stats": {
     "points": 0,
     "bandages": 56,
-    "potions": 28,
-    "drinks": 561,
-    "food": 180,
+    "potions": 29,
+    "drinks": 586,
+    "food": 190,
     "deaths": 8,
-    "dungeons": 6,
-    "kills": 5810,
+    "dungeons": 7,
+    "kills": 6176,
     "falls": 4,
-    "quests": 338,
+    "quests": 348,
     "fish": 170,
-    "flights": 68,
+    "flights": 72,
     "hugs": 1
    },
    "source": "blizzard"
   },
   "Bainne Nathrakh": {
-   "level": 39,
-   "fetchedAt": 1797612674827,
-   "lastLogin": 1797551074000,
+   "level": 40,
+   "fetchedAt": 1797677260679,
+   "lastLogin": 1797640151000,
    "gearscore": null,
-   "ilvl": 19,
+   "ilvl": 16,
    "ninja": false,
    "spec": [
     [
      "Protection",
-     30
+     31
     ]
    ],
    "items": [
@@ -1554,9 +1550,9 @@
     ],
     [
      "Wrist",
-     "Darkspear Armsplints",
-     "UNCOMMON",
-     37
+     "Berserker Shackles",
+     "RARE",
+     0
     ],
     [
      "Hands",
@@ -1578,13 +1574,13 @@
     ],
     [
      "Back",
-     "Slayer's Cape",
-     "UNCOMMON",
-     27
+     "Waterlogged Burial Shroud",
+     "RARE",
+     0
     ],
     [
      "Main Hand",
-     "Bloodslash Axe",
+     "I'lalai Flayer",
      "RARE",
      0
     ],
@@ -1616,22 +1612,22 @@
    "stats": {
     "points": 0,
     "bandages": 121,
-    "potions": 49,
+    "potions": 51,
     "drinks": 6,
-    "food": 110,
+    "food": 115,
     "deaths": 10,
-    "dungeons": 6,
-    "kills": 5901,
+    "dungeons": 7,
+    "kills": 6261,
     "falls": 6,
-    "quests": 322,
+    "quests": 332,
     "fish": 134,
-    "flights": 55
+    "flights": 59
    },
    "source": "blizzard"
   },
   "Vladik Blytnikov": {
    "level": 20,
-   "fetchedAt": 1797612674827,
+   "fetchedAt": 1797677260679,
    "lastLogin": 1795825845000,
    "gearscore": null,
    "ilvl": 7,
@@ -1731,8 +1727,8 @@
   },
   "Ember Rot": {
    "level": 15,
-   "fetchedAt": 1797612674827,
-   "lastLogin": 1796940150000,
+   "fetchedAt": 1797677260679,
+   "lastLogin": 1797635358000,
    "gearscore": null,
    "ilvl": 4,
    "ninja": false,
@@ -1822,7 +1818,7 @@
   },
   "Sir Holyboi": {
    "level": 12,
-   "fetchedAt": 1797612674827,
+   "fetchedAt": 1797677260679,
    "lastLogin": 1795896447000,
    "gearscore": null,
    "ilvl": 3,
