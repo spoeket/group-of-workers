@@ -263,6 +263,35 @@ AWARDS = [
 ]
 
 
+PROFESSIONS = ["Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Herbalism",
+               "Leatherworking", "Mining", "Skinning", "Tailoring"]
+SIDE_JOBS = [("Cooking skill", "Cooking"), ("First Aid skill", "First Aid"), ("Fishing skill", "Fishing")]
+MAX_SKILL = 300
+
+
+def skill(name: str, value: int) -> str:
+    return "%s <b>%s</b>%s" % (name, value, " (maxed!)" if value >= MAX_SKILL else "")
+
+
+def professions(raw: dict) -> list[str]:
+    """Card lines for main professions and secondary skills, from the
+    'Highest X skill' / 'X skill' statistics. Empty when Blizzard has none."""
+    mains = sorted(
+        ((name, raw.get("Highest %s skill" % name, 0)) for name in PROFESSIONS),
+        key=lambda pair: -pair[1],
+    )
+    learned = raw.get("Professions learned") or 2
+    mains = [(n, v) for n, v in mains if v > 1][:learned]
+    side = [(label, raw.get(stat, 0)) for stat, label in SIDE_JOBS]
+    side = [(n, v) for n, v in side if v > 1]
+    lines = []
+    if mains:
+        lines.append("Professions: %s" % ", ".join(skill(n, v) for n, v in mains))
+    if side:
+        lines.append("Side jobs: %s" % ", ".join(skill(n, v) for n, v in side))
+    return lines
+
+
 ALWAYS = ("deaths", "quests")
 SPICY = ("hugs", "lols", "summons", "duels_lost", "critters", "fish")
 
@@ -317,6 +346,7 @@ def card(member: dict, record: dict | None, slug_class: str, now: float, awards:
         sheet = ["Item level: <b>%s</b>" % html.escape(str(record.get("ilvl") or 0))]
     lines = [
         "Spec: %s" % html.escape(spec_text(record.get("spec") or [])),
+        *professions(record.get("raw") or {}),
         'Rating: <span class="stars">%s</span> <b>%s</b>'
         % ("&#9733;" * stars + "&#9734;" * (5 - stars), verdict),
         *sheet,
