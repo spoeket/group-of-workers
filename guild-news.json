@@ -5,5 +5,13 @@
   "founded": 1794063759000
  },
  "events": [],
- "diary": []
+ "diary": [
+  {
+   "kind": "diary",
+   "who": "Briz Grakargath",
+   "key": "quests",
+   "n": 12,
+   "when": 1797763923133
+  }
+ ]
 }
