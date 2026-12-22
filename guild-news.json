@@ -8,6 +8,34 @@
  "diary": [
   {
    "kind": "diary",
+   "who": "Briz Grakargath",
+   "key": "deaths",
+   "n": 4,
+   "when": 1797943430746
+  },
+  {
+   "kind": "diary",
+   "who": "Storm Kossan",
+   "key": "quests",
+   "n": 27,
+   "when": 1797943430746
+  },
+  {
+   "kind": "diary",
+   "who": "Bainne Nathrakh",
+   "key": "quests",
+   "n": 27,
+   "when": 1797943430746
+  },
+  {
+   "kind": "diary",
+   "who": "Business Manadin",
+   "key": "quests",
+   "n": 20,
+   "when": 1797943430746
+  },
+  {
+   "kind": "diary",
    "who": "Bainne Nathrakh",
    "key": "deaths",
    "n": 6,

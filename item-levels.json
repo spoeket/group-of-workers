@@ -2,10 +2,8 @@
  "_comment": "Item id -> item level, cached from Blizzard's item endpoint. Safe to delete.",
  "namespace": "static-classic1x-eu",
  "errors": [
-  "static-classic1x-eu 260308: HTTP Error 404: Not Found",
-  "static-forever-eu 260308: HTTP Error 404: Not Found",
-  "static-classic-eu 260308: HTTP Error 404: Not Found",
-  "static-classic1x-eu 274943: HTTP Error 404: Not Found"
+  "static-classic1x-eu 274955: HTTP Error 404: Not Found",
+  "static-classic1x-eu 275051: HTTP Error 404: Not Found"
  ],
  "missing": [
   "251533",
@@ -72,6 +70,7 @@
   "4135": 35,
   "4197": 36,
   "4320": 25,
+  "4725": 40,
   "5009": 36,
   "5212": 17,
   "5328": 15,
@@ -118,6 +117,7 @@
   "9854": 38,
   "9857": 34,
   "9864": 36,
+  "9891": 39,
   "9894": 41,
   "9898": 38,
   "9899": 42,
@@ -185,6 +185,7 @@
   "17042": 36,
   "17713": 54,
   "17766": 54,
+  "17770": 47,
   "18302": 58,
   "18328": 59,
   "19120": 51,
@@ -214,7 +215,9 @@
   "272432": 65,
   "272440": 65,
   "274943": 40,
+  "274955": 42,
   "275044": 45,
+  "275051": 46,
   "275736": 61,
   "275738": 61,
   "276895": 30,
