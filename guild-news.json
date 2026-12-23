@@ -8,6 +8,13 @@
  "diary": [
   {
    "kind": "diary",
+   "who": "Spider Magus",
+   "key": "quests",
+   "n": 10,
+   "when": 1798028485213
+  },
+  {
+   "kind": "diary",
    "who": "Briz Grakargath",
    "key": "deaths",
    "n": 4,
@@ -82,13 +89,6 @@
    "key": "quests",
    "n": 11,
    "when": 1797858072720
-  },
-  {
-   "kind": "diary",
-   "who": "Briz Grakargath",
-   "key": "quests",
-   "n": 12,
-   "when": 1797763923133
   }
  ]
 }
