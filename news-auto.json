@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "date": "12/24/2026",
+      "lines": [
+        "<span class=\"paladin\">Business Manadin</span> dinged 55!!! grats!!",
+        "<span class=\"shaman\">Action Hellstorm</span> has reached level 52. productivity is UP",
+        "DING!!! <span class=\"shaman\">Storm Kossan</span> is now level 43. well done",
+        "grats <span class=\"warrior\">Bainne Nathrakh</span> on ding 43!!!"
+      ]
+    },
+    {
       "date": "12/22/2026",
       "lines": [
         "DING!!! <span class=\"paladin\">Business Manadin</span> is now level 54. well done",
