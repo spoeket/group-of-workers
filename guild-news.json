@@ -8,6 +8,20 @@
  "diary": [
   {
    "kind": "diary",
+   "who": "Business Manadin",
+   "key": "quests",
+   "n": 13,
+   "when": 1798201161185
+  },
+  {
+   "kind": "diary",
+   "who": "Action Hellstorm",
+   "key": "quests",
+   "n": 13,
+   "when": 1798201161185
+  },
+  {
+   "kind": "diary",
    "who": "Mador Din",
    "key": "lols",
    "n": 3,
@@ -75,20 +89,6 @@
    "key": "quests",
    "n": 20,
    "when": 1797943430746
-  },
-  {
-   "kind": "diary",
-   "who": "Bainne Nathrakh",
-   "key": "deaths",
-   "n": 6,
-   "when": 1797858072720
-  },
-  {
-   "kind": "diary",
-   "who": "Business Manadin",
-   "key": "deaths",
-   "n": 5,
-   "when": 1797858072720
   }
  ]
 }
