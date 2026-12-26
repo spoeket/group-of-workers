@@ -1,6 +1,17 @@
 {
   "posts": [
     {
+      "date": "12/26/2026",
+      "lines": [
+        "<span class=\"paladin\">Business Manadin</span> has reached level 57. productivity is UP",
+        "grats <span class=\"shaman\">Action Hellstorm</span> on ding 53!!!",
+        "grats <span class=\"warrior\">Briz Grakargath</span> on ding 46!!!",
+        "<span class=\"warrior\">Bainne Nathrakh</span> dinged 44!!! grats!!",
+        "<span class=\"shaman\">Storm Kossan</span> dinged 44!!! grats!!",
+        "Please welcome <span class=\"shaman\">Xijin Ping</span>, our new Shaman. HR has been notified."
+      ]
+    },
+    {
       "date": "12/25/2026",
       "lines": [
         "DING!!! <span class=\"paladin\">Business Manadin</span> is now level 56. well done"
@@ -98,17 +109,6 @@
         "Please welcome <span class=\"warlock\">Gombo Trollson</span>, our new Warlock. HR has been notified.",
         "WELCOME TO THE COMPANY <span class=\"paladin\">Sir Holyboi</span>!!! (Undead Paladin) Inboarding starts Monday. Ur buddy will find u.",
         "Please welcome <span class=\"hunter\">Tini Display</span>, our new Hunter. HR has been notified."
-      ]
-    },
-    {
-      "date": "11/17/2026",
-      "lines": [
-        "<span class=\"paladin\">Mador Din</span> has reached level 36. productivity is UP",
-        "<span class=\"rogue\">Sonny Shank</span> has reached level 32. productivity is UP",
-        "LEVEL 30 FOR <span class=\"paladin\">Business Manadin</span>!!! a big day for the company",
-        "<span class=\"shaman\">Vasily Blytnikov</span> HIT LEVEL 30!!!! HUGE!!! drinks on the guild bank (we have 4g)",
-        "DING!!! <span class=\"mage\">Spider Magus</span> is now level 29. well done",
-        "<span class=\"warrior\">Briz Grakargath</span> dinged 25!!! grats!!"
       ]
     }
   ]

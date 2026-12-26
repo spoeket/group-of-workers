@@ -1,9 +1,9 @@
 {
-  "fetched": "2026-12-25 12:19 UTC",
+  "fetched": "2026-12-26 11:44 UTC",
   "members": [
     {
       "name": "Business Manadin",
-      "level": "56",
+      "level": "57",
       "race": "Undead",
       "klass": "Paladin",
       "rank": "Guild Master"
@@ -24,14 +24,14 @@
     },
     {
       "name": "Action Hellstorm",
-      "level": "52",
+      "level": "53",
       "race": "Orc",
       "klass": "Shaman",
       "rank": "Rank 1"
     },
     {
       "name": "Briz Grakargath",
-      "level": "43",
+      "level": "46",
       "race": "Orc",
       "klass": "Warrior",
       "rank": "Rank 1"
@@ -72,17 +72,17 @@
       "rank": "Rank 3"
     },
     {
-      "name": "Storm Kossan",
-      "level": "43",
+      "name": "Bainne Nathrakh",
+      "level": "44",
       "race": "Tauren",
-      "klass": "Shaman",
+      "klass": "Warrior",
       "rank": "Rank 3"
     },
     {
-      "name": "Bainne Nathrakh",
-      "level": "43",
+      "name": "Storm Kossan",
+      "level": "44",
       "race": "Tauren",
-      "klass": "Warrior",
+      "klass": "Shaman",
       "rank": "Rank 3"
     },
     {
@@ -98,6 +98,13 @@
       "race": "Undead",
       "klass": "Warlock",
       "rank": "Rank 3"
+    },
+    {
+      "name": "Xijin Ping",
+      "level": "43",
+      "race": "Troll",
+      "klass": "Shaman",
+      "rank": "Rank 6"
     },
     {
       "name": "Sir Holyboi",
