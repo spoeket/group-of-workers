@@ -1,9 +1,9 @@
 {
-  "fetched": "2026-12-26 11:44 UTC",
+  "fetched": "2026-12-27 11:50 UTC",
   "members": [
     {
       "name": "Business Manadin",
-      "level": "57",
+      "level": "58",
       "race": "Undead",
       "klass": "Paladin",
       "rank": "Guild Master"
@@ -24,14 +24,14 @@
     },
     {
       "name": "Action Hellstorm",
-      "level": "53",
+      "level": "54",
       "race": "Orc",
       "klass": "Shaman",
       "rank": "Rank 1"
     },
     {
       "name": "Briz Grakargath",
-      "level": "46",
+      "level": "47",
       "race": "Orc",
       "klass": "Warrior",
       "rank": "Rank 1"
@@ -72,17 +72,17 @@
       "rank": "Rank 3"
     },
     {
-      "name": "Bainne Nathrakh",
-      "level": "44",
+      "name": "Storm Kossan",
+      "level": "45",
       "race": "Tauren",
-      "klass": "Warrior",
+      "klass": "Shaman",
       "rank": "Rank 3"
     },
     {
-      "name": "Storm Kossan",
-      "level": "44",
+      "name": "Bainne Nathrakh",
+      "level": "45",
       "race": "Tauren",
-      "klass": "Shaman",
+      "klass": "Warrior",
       "rank": "Rank 3"
     },
     {
