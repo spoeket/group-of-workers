@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "date": "12/29/2026",
+      "lines": [
+        "<span class=\"paladin\">Business Manadin</span> dinged 59!!! grats!!",
+        "DING!!! <span class=\"shaman\">Action Hellstorm</span> is now level 56. well done",
+        "<span class=\"warrior\">Briz Grakargath</span> has reached level 49. productivity is UP",
+        "<span class=\"warlock\">Jokar Forever</span> has reached level 38. productivity is UP"
+      ]
+    },
+    {
       "date": "12/28/2026",
       "lines": [
         "DING!!! <span class=\"shaman\">Action Hellstorm</span> is now level 55. well done",
@@ -77,20 +86,6 @@
         "<span class=\"warrior\">Briz Grakargath</span> has reached level 42. productivity is UP",
         "<span class=\"shaman\">Storm Kossan</span> is LEVEL 40!!!! someone tell the shareholders",
         "LEVEL 40 FOR <span class=\"warrior\">Bainne Nathrakh</span>!!! a big day for the company"
-      ]
-    },
-    {
-      "date": "12/18/2026",
-      "lines": [
-        "<span class=\"mage\">Spider Magus</span> is LEVEL 60!!!! someone tell the shareholders",
-        "<span class=\"shaman\">Vasily Blytnikov</span> is LEVEL 60!!!! someone tell the shareholders",
-        "<span class=\"paladin\">Business Manadin</span> dinged 52!!! grats!!",
-        "<span class=\"shaman\">Action Hellstorm</span> dinged 47!!! grats!!",
-        "<span class=\"warrior\">Briz Grakargath</span> dinged 41!!! grats!!",
-        "DING!!! <span class=\"paladin\">Inthelight Weareone</span> is now level 41. well done",
-        "<span class=\"shaman\">Storm Kossan</span> has reached level 39. productivity is UP",
-        "<span class=\"warrior\">Bainne Nathrakh</span> dinged 39!!! grats!!",
-        "<span class=\"warlock\">Gombo Trollson</span> HIT LEVEL 30!!!! HUGE!!! drinks on the guild bank (we have 4g)"
       ]
     }
   ]

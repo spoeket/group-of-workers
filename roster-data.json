@@ -1,9 +1,9 @@
 {
-  "fetched": "2026-12-28 14:21 UTC",
+  "fetched": "2026-12-29 13:35 UTC",
   "members": [
     {
       "name": "Business Manadin",
-      "level": "58",
+      "level": "59",
       "race": "Undead",
       "klass": "Paladin",
       "rank": "Guild Master"
@@ -24,14 +24,14 @@
     },
     {
       "name": "Action Hellstorm",
-      "level": "55",
+      "level": "56",
       "race": "Orc",
       "klass": "Shaman",
       "rank": "Rank 1"
     },
     {
       "name": "Briz Grakargath",
-      "level": "48",
+      "level": "49",
       "race": "Orc",
       "klass": "Warrior",
       "rank": "Rank 1"
@@ -59,7 +59,7 @@
     },
     {
       "name": "Jokar Forever",
-      "level": "37",
+      "level": "38",
       "race": "Undead",
       "klass": "Warlock",
       "rank": "Rank 2"
