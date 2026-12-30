@@ -1,9 +1,9 @@
 {
-  "fetched": "2026-12-29 13:35 UTC",
+  "fetched": "2026-12-30 12:53 UTC",
   "members": [
     {
       "name": "Business Manadin",
-      "level": "59",
+      "level": "60",
       "race": "Undead",
       "klass": "Paladin",
       "rank": "Guild Master"
@@ -31,7 +31,7 @@
     },
     {
       "name": "Briz Grakargath",
-      "level": "49",
+      "level": "50",
       "race": "Orc",
       "klass": "Warrior",
       "rank": "Rank 1"
@@ -59,7 +59,7 @@
     },
     {
       "name": "Jokar Forever",
-      "level": "38",
+      "level": "39",
       "race": "Undead",
       "klass": "Warlock",
       "rank": "Rank 2"
@@ -73,14 +73,14 @@
     },
     {
       "name": "Storm Kossan",
-      "level": "46",
+      "level": "47",
       "race": "Tauren",
       "klass": "Shaman",
       "rank": "Rank 3"
     },
     {
       "name": "Bainne Nathrakh",
-      "level": "46",
+      "level": "47",
       "race": "Tauren",
       "klass": "Warrior",
       "rank": "Rank 3"
